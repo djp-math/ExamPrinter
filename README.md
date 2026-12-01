@@ -3,6 +3,7 @@
 0. Put all of the exam materials (Bubble sheet, formula sheet, FR and MC versions) in a single folder.
 
 1. Download the portable SumatraPDF for Windows 64-bit systems: https://www.sumatrapdfreader.org/download-free-pdf-viewer
+   
 This is a ZIP folder containing a single EXE.
 
 Extract in the folder containing the final exam materials.
@@ -11,10 +12,12 @@ Extract in the folder containing the final exam materials.
 
 3. Right-click on the final_exam_print.ps1 file and choose "Edit in Notepad"
 
-4. Change the two "FILL IN"s. You may also need to check the printing path.
+4. Change the two "FILL IN"s in Notepad. You may also need to check the printing path.
 
 $Sumatra = "FILLIN" (replace the FILL IN with the exact path to the SumatraPDF EXE)
-$Printer = "\\papercut.clemson.edu\EmployeePrinting" (
+
+$Printer = "\\papercut.clemson.edu\EmployeePrinting"
+
 $ExamFolder = "FILLIN" (replace the FILL IN with the path to the folder containing all of the exam materials)
 
 5. Change the $Repetitions variable to be the total number of exams you would like printed divided by 8.
@@ -34,7 +37,7 @@ CAUTION: I advise starting with repetitions 1 to make sure that everything print
 
 Keep in mind that the jobs in PaperCut will be deleted in a hour.
 
-10. Access a RICOH printer
+10. Access a printer with a stapler and release all jobs. *Stay be the printer while printing to make sure that it is printing correctly.*
 
 # GUI Version
 
