@@ -32,6 +32,10 @@ function Get-SumatraValidationError([string]$Path) {
         if ([IO.Path]::GetExtension($Path) -ne '.exe') { return 'Select a valid SumatraPDF executable first.' }
         $item = Get-Item -LiteralPath $Path -ErrorAction Stop
         if ($item -isnot [IO.FileInfo]) { return 'Select a valid SumatraPDF executable first.' }
+        # Reject installer filename suffixes before checking shared product metadata.
+        if ([IO.Path]::GetFileNameWithoutExtension($item.Name) -imatch '(install|installer)$') {
+            return 'The selected executable appears to be a SumatraPDF installer. Select the installed application executable or the extracted portable executable instead.'
+        }
         $version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($item.FullName)
         $product = ([string]$version.ProductName).Trim()
         $description = ([string]$version.FileDescription).Trim()

@@ -33,16 +33,24 @@ printing. No Python or additional libraries are required.
    architecture from its official site and extract the executable:
    https://www.sumatrapdfreader.org/download-free-pdf-viewer
 
+   Exam Print Manager has been tested with SumatraPDF version 3.6.1.
+   Direct download of the tested 64-bit Windows portable ZIP:
+   https://www.sumatrapdfreader.org/dl/rel/3.6.1/SumatraPDF-3.6.1-64.zip
+   Extract the ZIP and select the executable inside it, not the ZIP
+   itself or the separate installer download.
+
    Executable validation checks that the selected file exists, has an
    .exe extension, and has Windows Product Name and File Description
-   metadata both identifying SumatraPDF. The filename itself may be
-   changed. This check reads file metadata without launching the file,
-   and is enforced during preview, final validation and worker startup
+   metadata both identifying SumatraPDF. Executable names ending in
+   install.exe or installer.exe (case-insensitive) are also rejected,
+   because installer builds may share the application's metadata. Other
+   filenames may be changed. These checks do not launch the executable
+   and are enforced during preview, final validation and worker startup
    in both modes. Missing or mismatched metadata blocks submission.
    Metadata can be forged and does not verify authenticity or integrity;
-   always obtain SumatraPDF from a trusted source. Some installer builds
-   may share the same metadata, so select the extracted portable or
-   installed application, not its installer.
+   the filename check cannot identify every renamed installer. Always
+   obtain SumatraPDF from a trusted source and select the extracted
+   portable or installed application, not its installer.
 
    In the first tab, browse for the executable and select the correct
    installed Windows printer (Clemson EmployeePrinting if applicable).
