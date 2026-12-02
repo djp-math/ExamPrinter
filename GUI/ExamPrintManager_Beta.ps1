@@ -235,6 +235,9 @@ $script:Extras = @(
 )
 $script:PreferredPrinter = '\\papercut.clemson.edu\EmployeePrinting'
 $script:Alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+$script:PreviewSignature = $null
+$script:PreviewDisplayed = $false
+$script:PreviewAttempted = $false
 
 function New-Label($Parent, [string]$Text, [int]$X, [int]$Y, [int]$W, [int]$H = 24) {
     $c = New-Object System.Windows.Forms.Label
@@ -294,7 +297,7 @@ function Get-MCLetters {
     for ($j = 0; $j -lt $script:MCCount; $j++) { [string]$script:Alphabet[$j] }
 }
 function Read-DocumentGrid {
-    [void]$script:DocGrid.EndEdit()
+    if (-not $script:DocGrid.EndEdit()) { throw 'Finish editing the document table before continuing.' }
     foreach ($row in $script:DocGrid.Rows) {
         $key = [string]$row.Tag
         $script:Documents[$key] = [pscustomobject]@{
@@ -322,7 +325,7 @@ function Build-Documents {
     foreach ($letter in (Get-MCLetters)) { Add-DocumentRow "MC$letter" "MC Version $letter" $false }
 }
 function Read-Sequence {
-    [void]$script:SeqGrid.EndEdit()
+    if (-not $script:SeqGrid.EndEdit()) { throw 'Finish editing the version sequence before continuing.' }
     foreach ($row in $script:SeqGrid.Rows) {
         $fr = [string]$row.Cells['FR'].Value
         $mc = [string]$row.Cells['MC'].Value
@@ -389,13 +392,32 @@ function Move-Combination([int]$Step) {
     Select-SequenceRow $j
     Clear-Preview
 }
-function Clear-Preview {
+function Clear-Preview([string]$Reason = '') {
+    $script:PreviewSignature = $null
+    $script:PreviewDisplayed = $false
+    if ($null -ne $script:PrintButton) { $script:PrintButton.Enabled = $false }
     if ($null -ne $script:PreviewGrid) {
         $script:PreviewGrid.Rows.Clear()
         $script:CopyGrid.Rows.Clear()
-        $script:SummaryLabel.Text = 'Click Preview print sequence to calculate this batch.'
-        $script:WarningsBox.Text = ''
+        if ($script:PreviewAttempted) {
+            $script:SummaryLabel.Text = 'Print settings have changed. Generate a new preview before submitting print jobs.'
+        } else {
+            $script:SummaryLabel.Text = 'Click Preview print sequence to calculate this batch.'
+        }
+        $script:WarningsBox.Text = $Reason
     }
+}
+function Invalidate-Preview {
+    # Avoid repeated grid clearing during edits or programmatic row rebuilds.
+    if ($script:PreviewDisplayed) { Clear-Preview }
+}
+function Get-FileStatus([string]$Path, [string]$Extension) {
+    if (-not $Path) { return 'Not selected' }
+    try {
+        if (-not (Test-Path -LiteralPath $Path -PathType Leaf -ErrorAction Stop)) { return 'Not found' }
+        if ([IO.Path]::GetExtension($Path) -ne $Extension) { return 'Invalid file type' }
+        return 'Found'
+    } catch { return 'Inaccessible' }
 }
 function Get-PrintPlan {
     if ([int]$script:FRInput.Value -ne $script:FRCount -or [int]$script:MCInput.Value -ne $script:MCCount) {
@@ -430,27 +452,45 @@ function Get-PrintPlan {
         $cycle.Add([pscustomobject]@{ FR = $p.FR; MC = $p.MC; Order = ($order -join '  >  ') })
     }
     $warnings = New-Object 'System.Collections.Generic.List[string]'
+    $blockingErrors = New-Object 'System.Collections.Generic.List[string]'
     $missing = $script:FRCount * $script:MCCount - $seen.Count
     $duplicates = $pairs.Count - $seen.Count
     if ($missing -or $duplicates) { $warnings.Add("Combination check: $missing missing; $duplicates duplicate entries. Intentional duplicates are allowed.") }
     else { $warnings.Add("All $($seen.Count) possible combinations are represented exactly once per cycle.") }
     $sumatra = $script:SumatraInput.Text.Trim()
-    if (-not $sumatra -or -not (Test-Path -LiteralPath $sumatra -PathType Leaf)) { $warnings.Add('SumatraPDF executable is not selected or was not found.') }
+    $sumatraStatus = Get-FileStatus $sumatra '.exe'
+    if ($sumatraStatus -in @('Not selected','Not found')) { $blockingErrors.Add('SumatraPDF executable is not selected or was not found.') }
+    elseif ($sumatraStatus -ne 'Found') { $blockingErrors.Add('Select a valid SumatraPDF executable first.') }
     $printer = $script:PrinterInput.Text.Trim()
-    if (-not $printer) { $warnings.Add('No printer specified.') }
+    if (-not $printer) { $blockingErrors.Add('No printer specified.') }
+    elseif ($printer.Contains('"')) { $blockingErrors.Add('Select or enter a valid printer name.') }
     elseif ($printer -notin $script:InstalledPrinters) { $warnings.Add('Printer name is not in the Windows installed-printer list. Verify the queue name before submitting.') }
     $copies = New-Object 'System.Collections.Generic.List[object]'
     foreach ($key in $counts.Keys) {
         $path = [string]$script:Documents[$key].Path
-        $status = if (-not $path) { 'Not selected' } elseif (Test-Path -LiteralPath $path -PathType Leaf) { 'Found' } else { 'Not found' }
-        if ($status -ne 'Found') { $warnings.Add("$($labels[$key]): $status") }
+        $status = Get-FileStatus $path '.pdf'
+        if ($status -ne 'Found') { $blockingErrors.Add("$($labels[$key]): $status") }
         $copies.Add([pscustomobject]@{ Label = $labels[$key]; Count = $counts[$key]; Path = $path; Status = $status })
     }
     $jobCount = $pairs.Count * (2 + $enabledExtras.Count) * $reps
     $batchWarning = Get-BatchSizeWarning $jobCount
-    if ($batchWarning) { $warnings.Add($batchWarning) }
+    if ($jobCount -gt $script:MaxBatchJobs) { $blockingErrors.Add($batchWarning) }
+    elseif ($batchWarning) { $warnings.Add($batchWarning) }
+
+    # Serialize only print-affecting inputs, in a deterministic order.
+    # Include unused document rows too; verbose debugging is intentionally omitted.
+    $documentSnapshot = @(foreach ($row in $script:DocGrid.Rows) {
+        $key = [string]$row.Tag
+        [ordered]@{ Key = $key; Path = [string]$script:Documents[$key].Path; Enabled = [bool]$script:Documents[$key].Enabled }
+    })
+    $signature = ConvertTo-Json -InputObject ([ordered]@{
+        FRCount = $script:FRCount; MCCount = $script:MCCount
+        Sumatra = $sumatra; Printer = $printer; Repetitions = $reps; Delay = $delay
+        Documents = $documentSnapshot; Pairs = $pairs
+    }) -Depth 6 -Compress
     return [pscustomobject]@{
         Cycle = $cycle.ToArray(); Copies = $copies.ToArray(); Warnings = $warnings.ToArray()
+        BlockingErrors = $blockingErrors.ToArray(); Signature = $signature
         Jobs = $jobCount; Exams = $pairs.Count * $reps; Repetitions = $reps
         JobsPerCycle = $pairs.Count * (2 + $enabledExtras.Count); Delay = $delay
         Printer = $printer; Sumatra = $sumatra; Files = $fileSequence.ToArray()
@@ -466,8 +506,38 @@ function Show-Preview($Plan) {
     foreach ($c in $Plan.Copies) { [void]$script:CopyGrid.Rows.Add(@($c.Label, [string]$c.Count, $c.Status, $c.Path)) }
     $estimate = [Math]::Round(($Plan.Jobs * (3.825 + $Plan.Delay)) / 60, 1)
     $script:SummaryLabel.Text = "$($Plan.Exams) complete packets    |    $($Plan.Jobs) print jobs    |    $($Plan.Repetitions) repetitions`r`nOne cycle: $($Plan.JobsPerCycle) jobs. Delay: $($Plan.Delay) s. Repeat the displayed order for every cycle.`r`nRough submission estimate: $estimate min (based on earlier exam batches)."
-    $script:WarningsBox.Text = $Plan.Warnings -join [Environment]::NewLine
+    if ($Plan.BlockingErrors.Count -gt 0) {
+        $script:WarningsBox.Text = (@('Submission blocked:') + @($Plan.BlockingErrors) + @($Plan.Warnings)) -join [Environment]::NewLine
+    } else {
+        $script:WarningsBox.Text = $Plan.Warnings -join [Environment]::NewLine
+    }
     $script:Tabs.SelectedTab = $script:PreviewTab
+    $script:PreviewDisplayed = $true
+    if ($Plan.BlockingErrors.Count -eq 0) {
+        $script:PreviewSignature = $Plan.Signature
+        $script:PrintButton.Enabled = $true
+    } else {
+        $script:PreviewSignature = $null
+        $script:PrintButton.Enabled = $false
+    }
+}
+function Get-ReadyBatch {
+    if (-not $script:PreviewSignature) { throw 'Generate a valid, current preview before submitting print jobs.' }
+    $plan = Get-PrintPlan
+    # An edit committed while reading the grids may itself invalidate the preview.
+    if (-not $script:PreviewSignature -or $plan.Signature -cne $script:PreviewSignature) { throw 'Print settings have changed. Generate a new preview before submitting print jobs.' }
+    if ($plan.BlockingErrors.Count -gt 0) { throw ($plan.BlockingErrors -join [Environment]::NewLine) }
+    Assert-BatchSize $plan.Jobs
+    # Resolve paths before handing them to the separate worker.
+    $resolvedFiles = @(foreach ($filePath in $plan.Files) { (Get-Item -LiteralPath $filePath -ErrorAction Stop).FullName })
+    $batch = [ordered]@{
+        Sumatra = (Get-Item -LiteralPath $plan.Sumatra -ErrorAction Stop).FullName
+        Printer = $plan.Printer; Files = $resolvedFiles
+        Repetitions = $plan.Repetitions; Delay = $plan.Delay
+        Exams = $plan.Exams; Jobs = $plan.Jobs
+        VerboseDebugging = $plan.VerboseDebugging
+    }
+    return [pscustomobject]@{ Plan = $plan; Batch = $batch }
 }
 function Save-Configuration {
     if ([int]$script:FRInput.Value -ne $script:FRCount -or [int]$script:MCInput.Value -ne $script:MCCount) { throw 'Apply the version counts before saving.' }
@@ -507,6 +577,7 @@ function Load-Configuration {
     foreach ($prop in $data.Documents.PSObject.Properties) {
         $docs[$prop.Name] = [pscustomobject]@{ Path = [string]$prop.Value.Path; Enabled = [bool]$prop.Value.Enabled }
     }
+    Clear-Preview
     $script:Documents = $docs
     $script:FRCount = $f; $script:MCCount = $m
     $script:FRInput.Value = $f; $script:MCInput.Value = $m
@@ -642,6 +713,8 @@ $preview = New-Button $script:PreviewTab 'Preview print sequence' 440 8 210 32
 $printText = if ($script:TestMode) { 'Simulate print submission...' } else { 'Submit print jobs...' }
 $print = New-Button $script:PreviewTab $printText 665 8 220 32
 $print.ForeColor = [System.Drawing.Color]::DarkRed
+$script:PrintButton = $print
+$script:PrintButton.Enabled = $false
 $script:SummaryLabel = New-Label $script:PreviewTab 'Click Preview print sequence to calculate this batch.' 12 49 875 65
 $script:SummaryLabel.Font = New-Object System.Drawing.Font('Segoe UI', 10, [System.Drawing.FontStyle]::Bold)
 [void](New-Label $script:PreviewTab 'Submission order - one complete cycle' 12 116 870)
@@ -671,6 +744,35 @@ $script:WarningsBox.Multiline = $true; $script:WarningsBox.ReadOnly = $true; $sc
 $script:PreviewTab.Controls.Add($script:WarningsBox)
 
 # -------------------- Events --------------------
+# Text/value edits invalidate the preview immediately. No handlers are
+# attached to verbose debugging, log access, saving, tab changes or resize.
+$script:SumatraInput.Add_TextChanged({ Invalidate-Preview })
+$script:PrinterInput.Add_TextChanged({ Invalidate-Preview })
+$script:PrinterInput.Add_SelectedIndexChanged({ Invalidate-Preview })
+foreach ($inputControl in @($script:FRInput, $script:MCInput, $script:RepInput, $script:DelayInput)) {
+    $inputControl.Add_ValueChanged({ Invalidate-Preview })
+    $inputControl.Add_TextChanged({ Invalidate-Preview })
+}
+$script:DocGrid.Add_CellValueChanged({
+    param($sender, $e)
+    if ($e.RowIndex -ge 0 -and $e.ColumnIndex -ge 0 -and $sender.Columns[$e.ColumnIndex].Name -in @('Use','Path')) { Invalidate-Preview }
+})
+$script:SeqGrid.Add_CellValueChanged({
+    param($sender, $e)
+    if ($e.RowIndex -ge 0 -and $e.ColumnIndex -ge 0 -and $sender.Columns[$e.ColumnIndex].Name -in @('FR','MC')) { Invalidate-Preview }
+})
+# DataGridView reuses editing controls. Detach the same delegate before
+# reattaching, so typing directly in a path cell also invalidates promptly.
+$script:PathEditHandler = [System.EventHandler]{ Invalidate-Preview }
+$script:DocGrid.Add_EditingControlShowing({
+    param($sender, $e)
+    if ($e.Control -is [System.Windows.Forms.TextBox]) {
+        $e.Control.Remove_TextChanged($script:PathEditHandler)
+        if ($null -ne $sender.CurrentCell -and $sender.CurrentCell.OwningColumn.Name -eq 'Path') {
+            $e.Control.Add_TextChanged($script:PathEditHandler)
+        }
+    }
+})
 $browseSumatra.Add_Click({ $p = Choose-File 'Executable (*.exe)|*.exe' $script:SumatraInput.Text; if ($p) { $script:SumatraInput.Text = $p; Clear-Preview } })
 $script:DocGrid.Add_CellContentClick({
     param($sender, $e)
@@ -724,7 +826,15 @@ $check.Add_Click({
     $dups = $pairs.Count - $unique
     Show-Notice "Sequence rows: $($pairs.Count)`r`nUnique combinations: $unique`r`nMissing combinations: $missing`r`nDuplicate entries: $dups" 'Combination check'
 })
-$preview.Add_Click({ try { Show-Preview (Get-PrintPlan) } catch { Show-Notice $_.Exception.Message 'Cannot preview' 'Warning' } })
+$preview.Add_Click({
+    $script:PreviewAttempted = $true
+    Clear-Preview
+    try { Show-Preview (Get-PrintPlan) } catch {
+        $reason = $_.Exception.Message
+        Clear-Preview -Reason $reason
+        Show-Notice $reason 'Cannot preview' 'Warning'
+    }
+})
 $openLogs.Add_Click({
     try {
         Ensure-LogsDirectory
@@ -734,26 +844,10 @@ $openLogs.Add_Click({
 $print.Add_Click({
     $planPath = $null
     $console = $null
+    $validating = $true
     try {
-        $plan = Get-PrintPlan
-        Show-Preview $plan
-        Assert-BatchSize $plan.Jobs
-        # Hard validation before any jobs can be sent. Resolve paths so the
-        # worker uses the exact same files even in a different working folder.
-        if (-not $plan.Sumatra -or -not (Test-Path -LiteralPath $plan.Sumatra -PathType Leaf) -or [IO.Path]::GetExtension($plan.Sumatra) -ne '.exe') {
-            throw 'Select a valid SumatraPDF executable first.'
-        }
-        if (-not $plan.Printer -or $plan.Printer.Contains('"')) { throw 'Select or enter a valid printer name.' }
-        $badFiles = @($plan.Copies | Where-Object { $_.Status -ne 'Found' -or [IO.Path]::GetExtension($_.Path) -ne '.pdf' })
-        if ($badFiles.Count) { throw ('Select all required PDF files: ' + (($badFiles | ForEach-Object { $_.Label }) -join ', ')) }
-        $resolvedFiles = @(foreach ($path in $plan.Files) { (Get-Item -LiteralPath $path -ErrorAction Stop).FullName })
-        $batch = [ordered]@{
-            Sumatra = (Get-Item -LiteralPath $plan.Sumatra -ErrorAction Stop).FullName
-            Printer = $plan.Printer; Files = $resolvedFiles
-            Repetitions = $plan.Repetitions; Delay = $plan.Delay
-            Exams = $plan.Exams; Jobs = $plan.Jobs
-            VerboseDebugging = $plan.VerboseDebugging
-        }
+        $ready = Get-ReadyBatch
+        $plan = $ready.Plan
         $message = "Submit $($plan.Jobs) print jobs for $($plan.Exams) complete packets?`r`n`r`nPrinter: $($plan.Printer)`r`nRepetitions: $($plan.Repetitions)`r`nDelay: $($plan.Delay) seconds`r`n`r`nCheck the preview, job count, printer and Windows stapling preferences before continuing."
         $batchWarning = Get-BatchSizeWarning $plan.Jobs
         if ($batchWarning) { $message += "`r`n`r`n$batchWarning" }
@@ -766,6 +860,11 @@ $print.Add_Click({
         }
         $answer = [System.Windows.Forms.MessageBox]::Show($script:Form, $message, $confirmTitle, 'YesNo', 'Warning', 'Button2')
         if ($answer -ne 'Yes') { return }
+        # Recheck after the confirmation dialog as well: files may have moved
+        # while the dialog was open. Only execution errors preserve the preview.
+        $ready = Get-ReadyBatch
+        $batch = $ready.Batch
+        $validating = $false
         # Pass a data-only temporary JSON file, not constructed PowerShell code.
         $planPath = [IO.Path]::GetTempFileName()
         $batch | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $planPath -Encoding UTF8 -ErrorAction Stop
@@ -788,7 +887,11 @@ $print.Add_Click({
         } else {
             Show-Notice "The printing console returned exit code $result. Some jobs may already be held or printed. Check the queue and physical output before retrying." 'Submission interrupted' 'Warning'
         }
-    } catch { Show-Notice $_.Exception.Message 'Cannot submit batch' 'Error' }
+    } catch {
+        $reason = $_.Exception.Message
+        if ($validating) { Clear-Preview -Reason $reason }
+        Show-Notice $reason 'Cannot submit batch' 'Error'
+    }
     finally {
         if ($null -ne $console) { $console.Dispose() }
         if ($planPath) { Remove-Item -LiteralPath $planPath -Force -ErrorAction SilentlyContinue }

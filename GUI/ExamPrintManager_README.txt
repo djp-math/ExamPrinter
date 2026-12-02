@@ -56,13 +56,30 @@ printing. No Python or additional libraries are required.
    and delay in seconds. The default is one repetition and zero delay
    (40 jobs / 8 packets with the default configuration). Click Preview
    print sequence and inspect the order, counts, file statuses and
-   warnings. Refresh the preview after making changes. Preview does
-   not send jobs. Save/Load settings preserves configuration; settings
-   contain paths and options, not PDF contents.
+   warnings. Preview does not send jobs. Submission starts disabled
+   and is enabled only after a valid, current preview. Changing the
+   printer, executable, version counts, selected files, supplementary
+   sheet options, combination order, repetitions or delay invalidates
+   the preview and disables submission. Loading settings does too.
+   Saving settings, changing verbose debugging, opening Logs, switching
+   tabs and resizing do not invalidate an otherwise unchanged preview.
+
+   Blocking errors (missing/invalid required paths, invalid printer name,
+   unapplied counts, empty sequence or more than 1,000 jobs) prevent
+   submission. A calculable but blocked batch still shows its preview.
+   Advisory warnings (missing/duplicate combinations, an unrecognized
+   printer name or large batches within the limit) do not block it.
+   A current valid preview is retained after a completed batch and
+   may be reused; every submission still requires confirmation.
+   Save/Load settings preserves configuration, not PDF contents.
 
    Click Simulate print submission and review the confirmation dialog;
-   No is the default. Required files and printer input are validated
-   as usual. Choosing Yes minimizes the GUI and opens a PowerShell
+   No is the default. Before confirmation and again after Yes, the
+   current configuration is compared with the reviewed preview and
+   the required paths are rechecked. A validation failure clears the
+   preview and disables submission; execution errors (such as a failed
+   log write or console launch) do not automatically invalidate it.
+   Choosing Yes with a valid configuration minimizes the GUI and opens a PowerShell
    console with a TEST MODE banner, timestamps, job counters, filenames
    and elapsed simulation time. The configured delay is honored; with
    zero delay the simulation finishes quickly. Simulated process start
@@ -75,7 +92,7 @@ printing. No Python or additional libraries are required.
 
    BATCH SIZE: 1-80 jobs: no size warning; 81-300: large batch
    warning; 301-1,000: very large batch warning. Over 1,000 jobs
-   can be previewed but cannot be submitted or simulated. The limit
+   can be previewed, but the submit/simulate button remains disabled. The limit
    is checked again by the worker using the actual sequence length
    and repetition count. These are application precautions, not
    established printer or PaperCut capacity limits.

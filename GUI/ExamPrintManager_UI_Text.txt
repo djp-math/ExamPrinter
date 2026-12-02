@@ -149,13 +149,13 @@ Text:
 Scratch paper
 
 [document.fr_name]
-Location: GUI/ExamPrintManager_Beta.ps1, line 321
+Location: GUI/ExamPrintManager_Beta.ps1, line 324
 Note: Keep consistent with preview.fr_name.
 Text:
 FR Version $j
 
 [document.mc_name]
-Location: GUI/ExamPrintManager_Beta.ps1, line 322
+Location: GUI/ExamPrintManager_Beta.ps1, line 325
 Note: Keep consistent with preview.mc_name.
 Text:
 MC Version $letter
@@ -165,32 +165,32 @@ MAIN WINDOW AND DEFAULT DIALOG TITLE
 ============================================================
 
 [common.notice_title]
-Location: GUI/ExamPrintManager_Beta.ps1, line 280
+Location: GUI/ExamPrintManager_Beta.ps1, line 283
 Text:
 Exam Print Manager
 
 [common.window_title]
-Location: GUI/ExamPrintManager_Beta.ps1, line 526
+Location: GUI/ExamPrintManager_Beta.ps1, line 597
 Text:
 Exam Print Manager
 
 [common.heading]
-Location: GUI/ExamPrintManager_Beta.ps1, line 536
+Location: GUI/ExamPrintManager_Beta.ps1, line 607
 Text:
 Exam Print Manager
 
 [common.subtitle]
-Location: GUI/ExamPrintManager_Beta.ps1, line 538
+Location: GUI/ExamPrintManager_Beta.ps1, line 609
 Text:
 Preview, confirm, and submit separate print jobs.
 
 [common.load]
-Location: GUI/ExamPrintManager_Beta.ps1, line 540
+Location: GUI/ExamPrintManager_Beta.ps1, line 611
 Text:
 Load settings...
 
 [common.save]
-Location: GUI/ExamPrintManager_Beta.ps1, line 541
+Location: GUI/ExamPrintManager_Beta.ps1, line 612
 Text:
 Save settings...
 
@@ -199,104 +199,104 @@ TAB 1 / DOCUMENTS AND PRINTER
 ============================================================
 
 [tab1.title]
-Location: GUI/ExamPrintManager_Beta.ps1, line 548
+Location: GUI/ExamPrintManager_Beta.ps1, line 619
 Text:
 1. Documents and Printer
 
 [tab1.sumatra]
-Location: GUI/ExamPrintManager_Beta.ps1, line 569
+Location: GUI/ExamPrintManager_Beta.ps1, line 640
 Text:
 SumatraPDF executable:
 
 [tab1.browse_exe]
-Location: GUI/ExamPrintManager_Beta.ps1, line 573
+Location: GUI/ExamPrintManager_Beta.ps1, line 644
 Text:
 Browse...
 
 [tab1.printer]
-Location: GUI/ExamPrintManager_Beta.ps1, line 577
+Location: GUI/ExamPrintManager_Beta.ps1, line 648
 Text:
 Windows printer:
 
 [tab1.fr_count]
-Location: GUI/ExamPrintManager_Beta.ps1, line 589
+Location: GUI/ExamPrintManager_Beta.ps1, line 660
 Text:
 FR versions:
 
 [tab1.mc_count]
-Location: GUI/ExamPrintManager_Beta.ps1, line 593
+Location: GUI/ExamPrintManager_Beta.ps1, line 664
 Text:
 MC versions:
 
 [tab1.apply]
-Location: GUI/ExamPrintManager_Beta.ps1, line 597
+Location: GUI/ExamPrintManager_Beta.ps1, line 668
 Text:
 Apply version counts
 
 [tab1.initial_counts]
-Location: GUI/ExamPrintManager_Beta.ps1, line 598
+Location: GUI/ExamPrintManager_Beta.ps1, line 669
 Text:
 Applied: 2 FR / 4 MC versions
 
 [tab1.applied_counts]
-Location: GUI/ExamPrintManager_Beta.ps1, line 372
+Location: GUI/ExamPrintManager_Beta.ps1, line 375
 Text:
 Applied: $script:FRCount FR / $script:MCCount MC versions
 
 [tab1.loaded_counts]
-Location: GUI/ExamPrintManager_Beta.ps1, line 519
+Location: GUI/ExamPrintManager_Beta.ps1, line 590
 Text:
 Applied: $f FR / $m MC versions
 
 [tab1.document_hint]
-Location: GUI/ExamPrintManager_Beta.ps1, line 599
+Location: GUI/ExamPrintManager_Beta.ps1, line 670
 Text:
 Select a PDF for each document. Uncheck supplementary sheets to omit them.
 
 [tab1.use_header]
-Location: GUI/ExamPrintManager_Beta.ps1, line 602
+Location: GUI/ExamPrintManager_Beta.ps1, line 673
 Text:
 Use
 
 [tab1.document_header]
-Location: GUI/ExamPrintManager_Beta.ps1, line 604
+Location: GUI/ExamPrintManager_Beta.ps1, line 675
 Text:
 Document
 
 [tab1.path_header]
-Location: GUI/ExamPrintManager_Beta.ps1, line 605
+Location: GUI/ExamPrintManager_Beta.ps1, line 676
 Text:
 PDF file path (editable)
 
 [tab1.browse_pdf]
-Location: GUI/ExamPrintManager_Beta.ps1, line 607
+Location: GUI/ExamPrintManager_Beta.ps1, line 678
 Text:
 Browse...
 
 [tab1.finishing_hint]
-Location: GUI/ExamPrintManager_Beta.ps1, line 609
+Location: GUI/ExamPrintManager_Beta.ps1, line 680
 Text:
 Set stapling in Windows printer preferences. Jobs request one copy, black-and-white, long-edge duplex.
 
 [tab1.next]
-Location: GUI/ExamPrintManager_Beta.ps1, line 610
+Location: GUI/ExamPrintManager_Beta.ps1, line 681
 Text:
 Next: Version Sequence >
 
 [tab1.exe_filter]
-Location: GUI/ExamPrintManager_Beta.ps1, line 674
+Location: GUI/ExamPrintManager_Beta.ps1, line 776
 Note: Preserve |*.exe filter pattern.
 Text:
 Executable (*.exe)|*.exe
 
 [tab1.pdf_filter]
-Location: GUI/ExamPrintManager_Beta.ps1, line 679
+Location: GUI/ExamPrintManager_Beta.ps1, line 781
 Note: Preserve |*.pdf filter pattern.
 Text:
 PDF documents (*.pdf)|*.pdf
 
 [tab1.apply_error_title]
-Location: GUI/ExamPrintManager_Beta.ps1, line 685
+Location: GUI/ExamPrintManager_Beta.ps1, line 787
 Text:
 Cannot apply version counts
 
@@ -305,103 +305,103 @@ TAB 2 / VERSION SEQUENCE
 ============================================================
 
 [tab2.title]
-Location: GUI/ExamPrintManager_Beta.ps1, line 550
+Location: GUI/ExamPrintManager_Beta.ps1, line 621
 Text:
 2. Version Sequence
 
 [tab2.hint]
-Location: GUI/ExamPrintManager_Beta.ps1, line 613
+Location: GUI/ExamPrintManager_Beta.ps1, line 684
 Text:
 Each row is one complete packet. Arrange the combinations in the desired submission order.
 
 [tab2.packet_header]
-Location: GUI/ExamPrintManager_Beta.ps1, line 615
+Location: GUI/ExamPrintManager_Beta.ps1, line 686
 Text:
 Packet
 
 [tab2.version_header]
-Location: GUI/ExamPrintManager_Beta.ps1, line 618
+Location: GUI/ExamPrintManager_Beta.ps1, line 689
 Note: $name becomes FR or MC.
 Text:
 $name version
 
 [tab2.add]
-Location: GUI/ExamPrintManager_Beta.ps1, line 621
+Location: GUI/ExamPrintManager_Beta.ps1, line 692
 Text:
 + Add new combination
 
 [tab2.up]
-Location: GUI/ExamPrintManager_Beta.ps1, line 622
+Location: GUI/ExamPrintManager_Beta.ps1, line 693
 Text:
 Move selected up
 
 [tab2.down]
-Location: GUI/ExamPrintManager_Beta.ps1, line 623
+Location: GUI/ExamPrintManager_Beta.ps1, line 694
 Text:
 Move selected down
 
 [tab2.remove]
-Location: GUI/ExamPrintManager_Beta.ps1, line 624
+Location: GUI/ExamPrintManager_Beta.ps1, line 695
 Text:
 Remove selected
 
 [tab2.generate]
-Location: GUI/ExamPrintManager_Beta.ps1, line 625
+Location: GUI/ExamPrintManager_Beta.ps1, line 696
 Text:
 Auto-generate combinations
 
 [tab2.clear]
-Location: GUI/ExamPrintManager_Beta.ps1, line 626
+Location: GUI/ExamPrintManager_Beta.ps1, line 697
 Text:
 Clear sequence
 
 [tab2.check]
-Location: GUI/ExamPrintManager_Beta.ps1, line 627
+Location: GUI/ExamPrintManager_Beta.ps1, line 698
 Text:
 Check combinations
 
 [tab2.generate_tip]
-Location: GUI/ExamPrintManager_Beta.ps1, line 628
+Location: GUI/ExamPrintManager_Beta.ps1, line 699
 Text:
 Tip: Auto-generate creates every possible pairing once. You can then edit or reorder the rows.
 
 [tab2.repeat_tip]
-Location: GUI/ExamPrintManager_Beta.ps1, line 629
+Location: GUI/ExamPrintManager_Beta.ps1, line 700
 Text:
 The sequence repeats as a whole. Duplicate combinations are allowed if intentional.
 
 [tab2.next]
-Location: GUI/ExamPrintManager_Beta.ps1, line 630
+Location: GUI/ExamPrintManager_Beta.ps1, line 701
 Text:
 Next: Preview and Print >
 
 [tab2.missing_pair]
-Location: GUI/ExamPrintManager_Beta.ps1, line 329
+Location: GUI/ExamPrintManager_Beta.ps1, line 332
 Text:
 Every combination row needs both an FR and an MC version.
 
 [tab2.generate_question]
-Location: GUI/ExamPrintManager_Beta.ps1, line 689
+Location: GUI/ExamPrintManager_Beta.ps1, line 791
 Text:
 Replace the current sequence with all possible combinations?
 
 [tab2.generate_title]
-Location: GUI/ExamPrintManager_Beta.ps1, line 689
+Location: GUI/ExamPrintManager_Beta.ps1, line 791
 Text:
 Auto-generate
 
 [tab2.clear_question]
-Location: GUI/ExamPrintManager_Beta.ps1, line 718
+Location: GUI/ExamPrintManager_Beta.ps1, line 820
 Text:
 Clear all combinations?
 
 [tab2.clear_title]
-Location: GUI/ExamPrintManager_Beta.ps1, line 718
+Location: GUI/ExamPrintManager_Beta.ps1, line 820
 Text:
 Clear sequence
 
 [tab2.check_result]
-Location: GUI/ExamPrintManager_Beta.ps1, line 725
+Location: GUI/ExamPrintManager_Beta.ps1, line 827
 Text:
 Sequence rows: $($pairs.Count)
 Unique combinations: $unique
@@ -409,7 +409,7 @@ Missing combinations: $missing
 Duplicate entries: $dups
 
 [tab2.check_title]
-Location: GUI/ExamPrintManager_Beta.ps1, line 725
+Location: GUI/ExamPrintManager_Beta.ps1, line 827
 Text:
 Combination check
 
@@ -418,167 +418,167 @@ TAB 3 / PREVIEW AND PRINT
 ============================================================
 
 [preview.title]
-Location: GUI/ExamPrintManager_Beta.ps1, line 552
+Location: GUI/ExamPrintManager_Beta.ps1, line 623
 Text:
 3. Preview and Print
 
 [preview.repetitions]
-Location: GUI/ExamPrintManager_Beta.ps1, line 633
+Location: GUI/ExamPrintManager_Beta.ps1, line 704
 Text:
 Repetitions:
 
 [preview.delay]
-Location: GUI/ExamPrintManager_Beta.ps1, line 637
+Location: GUI/ExamPrintManager_Beta.ps1, line 708
 Text:
 Delay (seconds):
 
 [preview.preview_button]
-Location: GUI/ExamPrintManager_Beta.ps1, line 641
+Location: GUI/ExamPrintManager_Beta.ps1, line 712
 Text:
 Preview print sequence
 
 [preview.submit_button]
-Location: GUI/ExamPrintManager_Beta.ps1, line 642
+Location: GUI/ExamPrintManager_Beta.ps1, line 713
 Text:
 Submit print jobs...
 
 [preview.initial_summary]
-Location: GUI/ExamPrintManager_Beta.ps1, line 645
+Location: GUI/ExamPrintManager_Beta.ps1, line 718
 Text:
 Click Preview print sequence to calculate this batch.
 
 [preview.reset_summary]
-Location: GUI/ExamPrintManager_Beta.ps1, line 396
+Location: GUI/ExamPrintManager_Beta.ps1, line 405
 Text:
 Click Preview print sequence to calculate this batch.
 
 [preview.summary]
-Location: GUI/ExamPrintManager_Beta.ps1, line 468
+Location: GUI/ExamPrintManager_Beta.ps1, line 508
 Text:
 $($Plan.Exams) complete packets    |    $($Plan.Jobs) print jobs    |    $($Plan.Repetitions) repetitions
 One cycle: $($Plan.JobsPerCycle) jobs. Delay: $($Plan.Delay) s. Repeat the displayed order for every cycle.
 Rough submission estimate: $estimate min (based on earlier exam batches).
 
 [preview.order_label]
-Location: GUI/ExamPrintManager_Beta.ps1, line 647
+Location: GUI/ExamPrintManager_Beta.ps1, line 720
 Text:
 Submission order - one complete cycle
 
 [preview.packet_header]
-Location: GUI/ExamPrintManager_Beta.ps1, line 649
+Location: GUI/ExamPrintManager_Beta.ps1, line 722
 Text:
 Packet
 
 [preview.fr_header]
-Location: GUI/ExamPrintManager_Beta.ps1, line 650
+Location: GUI/ExamPrintManager_Beta.ps1, line 723
 Text:
 FR
 
 [preview.mc_header]
-Location: GUI/ExamPrintManager_Beta.ps1, line 651
+Location: GUI/ExamPrintManager_Beta.ps1, line 724
 Text:
 MC
 
 [preview.order_header]
-Location: GUI/ExamPrintManager_Beta.ps1, line 652
+Location: GUI/ExamPrintManager_Beta.ps1, line 725
 Text:
 Job order (left to right)
 
 [preview.totals_label]
-Location: GUI/ExamPrintManager_Beta.ps1, line 654
+Location: GUI/ExamPrintManager_Beta.ps1, line 727
 Text:
 Document totals for the entire batch
 
 [preview.document_header]
-Location: GUI/ExamPrintManager_Beta.ps1, line 656
+Location: GUI/ExamPrintManager_Beta.ps1, line 729
 Text:
 Document
 
 [preview.copies_header]
-Location: GUI/ExamPrintManager_Beta.ps1, line 657
+Location: GUI/ExamPrintManager_Beta.ps1, line 730
 Text:
 Copies
 
 [preview.status_header]
-Location: GUI/ExamPrintManager_Beta.ps1, line 658
+Location: GUI/ExamPrintManager_Beta.ps1, line 731
 Text:
 File status
 
 [preview.path_header]
-Location: GUI/ExamPrintManager_Beta.ps1, line 659
+Location: GUI/ExamPrintManager_Beta.ps1, line 732
 Text:
 PDF path
 
 [preview.warnings_label]
-Location: GUI/ExamPrintManager_Beta.ps1, line 661
+Location: GUI/ExamPrintManager_Beta.ps1, line 734
 Text:
 Validation and warnings (refresh using Preview)
 
 [preview.apply_first]
-Location: GUI/ExamPrintManager_Beta.ps1, line 402
+Location: GUI/ExamPrintManager_Beta.ps1, line 424
 Text:
 Apply the changed version counts on the Documents & Printer tab first.
 
 [preview.empty_sequence]
-Location: GUI/ExamPrintManager_Beta.ps1, line 406
+Location: GUI/ExamPrintManager_Beta.ps1, line 428
 Text:
 Add at least one FR/MC combination on the Version Sequence tab.
 
 [preview.fr_name]
-Location: GUI/ExamPrintManager_Beta.ps1, line 415
+Location: GUI/ExamPrintManager_Beta.ps1, line 437
 Note: Keep consistent with document.fr_name.
 Text:
 FR Version $j
 
 [preview.mc_name]
-Location: GUI/ExamPrintManager_Beta.ps1, line 416
+Location: GUI/ExamPrintManager_Beta.ps1, line 438
 Note: Keep consistent with document.mc_name.
 Text:
 MC Version $letter
 
 [preview.combination_warning]
-Location: GUI/ExamPrintManager_Beta.ps1, line 435
+Location: GUI/ExamPrintManager_Beta.ps1, line 458
 Text:
 Combination check: $missing missing; $duplicates duplicate entries. Intentional duplicates are allowed.
 
 [preview.combination_ok]
-Location: GUI/ExamPrintManager_Beta.ps1, line 436
+Location: GUI/ExamPrintManager_Beta.ps1, line 459
 Text:
 All $($seen.Count) possible combinations are represented exactly once per cycle.
 
 [preview.missing_sumatra]
-Location: GUI/ExamPrintManager_Beta.ps1, line 438
+Location: GUI/ExamPrintManager_Beta.ps1, line 462
 Text:
 SumatraPDF executable is not selected or was not found.
 
 [preview.missing_printer]
-Location: GUI/ExamPrintManager_Beta.ps1, line 440
+Location: GUI/ExamPrintManager_Beta.ps1, line 465
 Text:
 No printer specified.
 
 [preview.unknown_printer]
-Location: GUI/ExamPrintManager_Beta.ps1, line 441
+Location: GUI/ExamPrintManager_Beta.ps1, line 467
 Text:
 Printer name is not in the Windows installed-printer list. Verify the queue name before submitting.
 
 [preview.status_not_selected]
-Location: GUI/ExamPrintManager_Beta.ps1, line 445
+Location: GUI/ExamPrintManager_Beta.ps1, line 415
 Text:
 Not selected
 
 [preview.status_found]
-Location: GUI/ExamPrintManager_Beta.ps1, line 445
+Location: GUI/ExamPrintManager_Beta.ps1, line 419
 Note: Also used in validation comparisons; do not change without coordinated source update.
 Text:
 Found
 
 [preview.status_not_found]
-Location: GUI/ExamPrintManager_Beta.ps1, line 445
+Location: GUI/ExamPrintManager_Beta.ps1, line 417
 Text:
 Not found
 
 [preview.file_warning]
-Location: GUI/ExamPrintManager_Beta.ps1, line 446
+Location: GUI/ExamPrintManager_Beta.ps1, line 472
 Text:
 $($labels[$key]): $status
 
@@ -589,7 +589,7 @@ Text:
 Large batch warning: Larger batches may be more prone to printing errors. Consider smaller batches (80 jobs or fewer).
 
 [preview.error_title]
-Location: GUI/ExamPrintManager_Beta.ps1, line 727
+Location: GUI/ExamPrintManager_Beta.ps1, line 835
 Text:
 Cannot preview
 
@@ -598,54 +598,54 @@ SAVE / LOAD SETTINGS DIALOGS
 ============================================================
 
 [settings.apply_first]
-Location: GUI/ExamPrintManager_Beta.ps1, line 473
+Location: GUI/ExamPrintManager_Beta.ps1, line 543
 Text:
 Apply the version counts before saving.
 
 [settings.save_filter]
-Location: GUI/ExamPrintManager_Beta.ps1, line 485
+Location: GUI/ExamPrintManager_Beta.ps1, line 555
 Note: Preserve |*.json filter pattern.
 Text:
 Exam configuration (*.json)|*.json
 
 [settings.default_filename]
-Location: GUI/ExamPrintManager_Beta.ps1, line 486
+Location: GUI/ExamPrintManager_Beta.ps1, line 556
 Text:
 ExamPrintSettings.json
 
 [settings.saved]
-Location: GUI/ExamPrintManager_Beta.ps1, line 490
+Location: GUI/ExamPrintManager_Beta.ps1, line 560
 Text:
 Configuration saved.
 
 [settings.load_filter]
-Location: GUI/ExamPrintManager_Beta.ps1, line 495
+Location: GUI/ExamPrintManager_Beta.ps1, line 565
 Note: Preserve |*.json filter pattern.
 Text:
 Exam configuration (*.json)|*.json
 
 [settings.unsupported]
-Location: GUI/ExamPrintManager_Beta.ps1, line 498
+Location: GUI/ExamPrintManager_Beta.ps1, line 568
 Text:
 Unsupported configuration format.
 
 [settings.out_of_range]
-Location: GUI/ExamPrintManager_Beta.ps1, line 501
+Location: GUI/ExamPrintManager_Beta.ps1, line 571
 Text:
 Configuration contains an out-of-range setting.
 
 [settings.invalid_pair]
-Location: GUI/ExamPrintManager_Beta.ps1, line 504
+Location: GUI/ExamPrintManager_Beta.ps1, line 574
 Text:
 Configuration contains an invalid FR/MC combination.
 
 [settings.load_error_title]
-Location: GUI/ExamPrintManager_Beta.ps1, line 798
+Location: GUI/ExamPrintManager_Beta.ps1, line 901
 Text:
 Cannot load settings
 
 [settings.save_error_title]
-Location: GUI/ExamPrintManager_Beta.ps1, line 799
+Location: GUI/ExamPrintManager_Beta.ps1, line 902
 Text:
 Cannot save settings
 
@@ -654,22 +654,20 @@ PRINT CONFIRMATION, VALIDATION AND RESULT DIALOGS
 ============================================================
 
 [submit.missing_sumatra]
-Location: GUI/ExamPrintManager_Beta.ps1, line 744
+Location: GUI/ExamPrintManager_Beta.ps1, line 463
+Note: Shared preview and final-validation message.
 Text:
 Select a valid SumatraPDF executable first.
 
 [submit.invalid_printer]
-Location: GUI/ExamPrintManager_Beta.ps1, line 746
+Location: GUI/ExamPrintManager_Beta.ps1, line 466
+Note: Shared preview and final-validation message.
 Text:
 Select or enter a valid printer name.
 
-[submit.missing_pdfs]
-Location: GUI/ExamPrintManager_Beta.ps1, line 748
-Text:
-Select all required PDF files: 
 
 [submit.confirmation]
-Location: GUI/ExamPrintManager_Beta.ps1, line 757
+Location: GUI/ExamPrintManager_Beta.ps1, line 851
 Text:
 Submit $($plan.Jobs) print jobs for $($plan.Exams) complete packets?
 
@@ -688,46 +686,46 @@ Text:
 Large batch warning: Larger batches may be more prone to printing errors. Consider smaller batches (80 jobs or fewer).
 
 [submit.unknown_printer]
-Location: GUI/ExamPrintManager_Beta.ps1, line 760
+Location: GUI/ExamPrintManager_Beta.ps1, line 854
 Text:
 
 
 Warning: this printer was not found in the installed-printer list. Verify the queue name.
 
 [submit.instructions]
-Location: GUI/ExamPrintManager_Beta.ps1, line 761
+Location: GUI/ExamPrintManager_Beta.ps1, line 855
 Text:
 
 
 Keep Exam Print Manager and all associated PowerShell windows open during submission. Before release, wait for PaperCut notifications to stop and verify the held-job count. Stay near the printer during printing.
 
 [submit.confirmation_title]
-Location: GUI/ExamPrintManager_Beta.ps1, line 762
+Location: GUI/ExamPrintManager_Beta.ps1, line 856
 Text:
 Confirm real print submission
 
 [submit.complete_message]
-Location: GUI/ExamPrintManager_Beta.ps1, line 787
+Location: GUI/ExamPrintManager_Beta.ps1, line 886
 Text:
 Batch submission finished. Wait for PaperCut notifications to stop and verify that all $($plan.Jobs) jobs are held before release. Stay near the printer and check completeness, order and stapling. Submission does not guarantee physical printing.
 
 [submit.complete_title]
-Location: GUI/ExamPrintManager_Beta.ps1, line 787
+Location: GUI/ExamPrintManager_Beta.ps1, line 886
 Text:
 Submission complete
 
 [submit.interrupted_message]
-Location: GUI/ExamPrintManager_Beta.ps1, line 789
+Location: GUI/ExamPrintManager_Beta.ps1, line 888
 Text:
 The printing console returned exit code $result. Some jobs may already be held or printed. Check the queue and physical output before retrying.
 
 [submit.interrupted_title]
-Location: GUI/ExamPrintManager_Beta.ps1, line 789
+Location: GUI/ExamPrintManager_Beta.ps1, line 888
 Text:
 Submission interrupted
 
 [submit.error_title]
-Location: GUI/ExamPrintManager_Beta.ps1, line 791
+Location: GUI/ExamPrintManager_Beta.ps1, line 893
 Text:
 Cannot submit batch
 
@@ -746,22 +744,22 @@ Text:
 TEST MODE: Actual print submission is disabled.
 
 [test.window_title]
-Location: GUI/ExamPrintManager_Beta.ps1, line 526
+Location: GUI/ExamPrintManager_Beta.ps1, line 597
 Text:
 Exam Print Manager - TEST MODE
 
 [test.subtitle]
-Location: GUI/ExamPrintManager_Beta.ps1, line 538
+Location: GUI/ExamPrintManager_Beta.ps1, line 609
 Text:
 TEST MODE: No print jobs will be submitted.
 
 [test.submit_button]
-Location: GUI/ExamPrintManager_Beta.ps1, line 642
+Location: GUI/ExamPrintManager_Beta.ps1, line 713
 Text:
 Simulate print submission...
 
 [test.confirmation_prefix]
-Location: GUI/ExamPrintManager_Beta.ps1, line 764
+Location: GUI/ExamPrintManager_Beta.ps1, line 858
 Note: $message inserts the normal confirmation text, including instructions and warnings.
 Text:
 TEST MODE: This is a simulation only. No print jobs will be submitted.
@@ -769,7 +767,7 @@ TEST MODE: This is a simulation only. No print jobs will be submitted.
 $message
 
 [test.confirmation_title]
-Location: GUI/ExamPrintManager_Beta.ps1, line 765
+Location: GUI/ExamPrintManager_Beta.ps1, line 859
 Text:
 Confirm simulated submission
 
@@ -845,12 +843,12 @@ Text:
 No print jobs were submitted.
 
 [test.interrupted_message]
-Location: GUI/ExamPrintManager_Beta.ps1, line 784
+Location: GUI/ExamPrintManager_Beta.ps1, line 883
 Text:
 The simulation console returned exit code $result. No print jobs were submitted.
 
 [test.interrupted_title]
-Location: GUI/ExamPrintManager_Beta.ps1, line 784
+Location: GUI/ExamPrintManager_Beta.ps1, line 883
 Text:
 Simulation interrupted
 
@@ -871,17 +869,17 @@ Text:
 Maximum batch size exceeded. A single batch cannot contain more than 1,000 print jobs. Reduce the number of repetitions or divide the submission into smaller batches.
 
 [preview.verbose_checkbox]
-Location: GUI/ExamPrintManager_Beta.ps1, line 663
+Location: GUI/ExamPrintManager_Beta.ps1, line 736
 Text:
 Verbose debugging
 
 [preview.open_logs_button]
-Location: GUI/ExamPrintManager_Beta.ps1, line 667
+Location: GUI/ExamPrintManager_Beta.ps1, line 740
 Text:
 Open Logs
 
 [preview.open_logs_error_title]
-Location: GUI/ExamPrintManager_Beta.ps1, line 732
+Location: GUI/ExamPrintManager_Beta.ps1, line 842
 Text:
 Cannot open logs
 
@@ -1014,3 +1012,47 @@ COMPLETED
 Location: GUI/ExamPrintManager_Beta.ps1, line 211
 Text:
 STOPPED
+
+============================================================
+MANDATORY CURRENT PREVIEW AND BLOCKING VALIDATION
+============================================================
+
+[preview.stale_summary]
+Location: GUI/ExamPrintManager_Beta.ps1, line 403
+Text:
+Print settings have changed. Generate a new preview before submitting print jobs.
+
+[preview.blocked_heading]
+Location: GUI/ExamPrintManager_Beta.ps1, line 510
+Text:
+Submission blocked:
+
+[preview.status_invalid_type]
+Location: GUI/ExamPrintManager_Beta.ps1, line 418
+Text:
+Invalid file type
+
+[preview.status_inaccessible]
+Location: GUI/ExamPrintManager_Beta.ps1, line 420
+Text:
+Inaccessible
+
+[preview.finish_document_edit]
+Location: GUI/ExamPrintManager_Beta.ps1, line 300
+Text:
+Finish editing the document table before continuing.
+
+[preview.finish_sequence_edit]
+Location: GUI/ExamPrintManager_Beta.ps1, line 328
+Text:
+Finish editing the version sequence before continuing.
+
+[submit.preview_required]
+Location: GUI/ExamPrintManager_Beta.ps1, line 525
+Text:
+Generate a valid, current preview before submitting print jobs.
+
+[submit.stale_preview]
+Location: GUI/ExamPrintManager_Beta.ps1, line 528
+Text:
+Print settings have changed. Generate a new preview before submitting print jobs.
