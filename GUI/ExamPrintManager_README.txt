@@ -3,9 +3,9 @@ AI Usage: This file was created by ChatGPT.
 Windows PowerShell 5.1 / Windows Forms / SumatraPDF
 
 IMPORTANT: This development build is in TEST MODE. The print button
-shows the confirmation and simulation result only. No print jobs are
-submitted, and no printing console is launched. The actual printing
-code is retained but disabled. Use the tested main branch for actual
+opens a separate PowerShell console that simulates every planned job.
+No print jobs are submitted and SumatraPDF is never launched. The
+actual printing code is retained but disabled. Use the tested main branch for actual
 printing. No Python or additional libraries are required.
 
 1. GET STARTED
@@ -62,10 +62,15 @@ printing. No Python or additional libraries are required.
 
    Click Simulate print submission and review the confirmation dialog;
    No is the default. Required files and printer input are validated
-   as usual. Choosing Yes displays a simulation summary and returns
-   to the GUI. SumatraPDF is not launched and no jobs are submitted.
-   The following submission and release guidance applies to the real
-   printing version on main, not to this development simulation.
+   as usual. Choosing Yes minimizes the GUI and opens a PowerShell
+   console with a TEST MODE banner, timestamps, job counters, filenames
+   and elapsed simulation time. The configured delay is honored; with
+   zero delay the simulation finishes quickly. No process IDs or exit
+   codes are fabricated. SumatraPDF is not launched and no jobs are
+   submitted. Press Enter in the console to return to the GUI. There
+   is no additional success pop-up. Keep both windows open during the
+   simulation. The real-print submission and release guidance below
+   applies to the real printing version on main.
 
 5. DURING SUBMISSION
    Leave Exam Print Manager and all associated PowerShell windows open

@@ -66,15 +66,56 @@ function Invoke-PrintBatch($Plan) {
     Write-Host 'Before release, wait for PaperCut notifications to stop and verify the expected held-job count. Remain near the printer during printing; check completeness, order and stapling. Submission does not guarantee physical printing.'
 }
 
+# Simulation deliberately has no printer or SumatraPDF calls.
+function Invoke-SimulatedPrintBatch($Plan) {
+    $Files = @($Plan.Files)
+    $Repetitions = [int]$Plan.Repetitions
+    $Delay = [double]$Plan.Delay
+    if ($Repetitions -lt 1 -or $Repetitions -gt 1000 -or $Delay -lt 0 -or $Delay -gt 60 -or $Files.Count -eq 0) {
+        throw 'Invalid simulation plan.'
+    }
+    $TotalJobs = $Files.Count * $Repetitions
+    if ($TotalJobs -ne [int]$Plan.Jobs) { throw 'Simulation job count does not match its sequence.' }
+    Write-Host ''
+    Write-Host 'TEST MODE - SIMULATED SUBMISSION ONLY' -ForegroundColor Yellow
+    Write-Host 'No print jobs will be submitted. SumatraPDF will not be launched.'
+    Write-Host "Complete packets: $($Plan.Exams)"
+    Write-Host "Total planned print jobs: $TotalJobs"
+    Write-Host "Printer (not contacted): $($Plan.Printer)"
+    Write-Host "Delay between simulated jobs: $Delay seconds"
+    Write-Host ''
+    $JobNumber = 0
+    $clock = [System.Diagnostics.Stopwatch]::StartNew()
+    for ($i = 0; $i -lt $Repetitions; $i++) {
+        foreach ($FilePath in $Files) {
+            $File = [IO.Path]::GetFileName([string]$FilePath)
+            $JobNumber++
+            Write-Host "$(Get-Date -Format 'HH:mm:ss') [$JobNumber/$TotalJobs] Submitting (SIMULATED): $File" -ForegroundColor Cyan
+            if ($Delay -gt 0) { Start-Sleep -Milliseconds ([int][Math]::Round($Delay * 1000)) }
+        }
+    }
+    $clock.Stop()
+    Write-Host ''
+    Write-Host "Simulation complete: $JobNumber of $TotalJobs planned jobs." -ForegroundColor Green
+    Write-Host "Elapsed simulation time: $($clock.Elapsed.ToString('hh\:mm\:ss'))"
+    Write-Host 'No print jobs were submitted.' -ForegroundColor Yellow
+}
+
 if ($PSBoundParameters.ContainsKey('PrintPlanPath')) {
     $result = 0
     try {
         $batch = Get-Content -LiteralPath $PrintPlanPath -Raw | ConvertFrom-Json
-        Invoke-PrintBatch $batch
+        if ($script:TestMode) { Invoke-SimulatedPrintBatch $batch }
+        else { Invoke-PrintBatch $batch }
     } catch {
         $result = 1
-        Write-Host "PRINT BATCH STOPPED: $($_.Exception.Message)" -ForegroundColor Red
-        Write-Host 'Some jobs may already be held or printed. Check the queue and physical output before retrying to avoid duplicates.'
+        if ($script:TestMode) {
+            Write-Host "SIMULATION STOPPED: $($_.Exception.Message)" -ForegroundColor Red
+            Write-Host 'No print jobs were submitted.'
+        } else {
+            Write-Host "PRINT BATCH STOPPED: $($_.Exception.Message)" -ForegroundColor Red
+            Write-Host 'Some jobs may already be held or printed. Check the queue and physical output before retrying to avoid duplicates.'
+        }
     }
     Write-Host ''
     [void](Read-Host 'Press Enter to return to Exam Print Manager')
@@ -607,10 +648,6 @@ $print.Add_Click({
         }
         $answer = [System.Windows.Forms.MessageBox]::Show($script:Form, $message, $confirmTitle, 'YesNo', 'Warning', 'Button2')
         if ($answer -ne 'Yes') { return }
-        if ($script:TestMode) {
-            Show-Notice "Simulation complete. $($plan.Jobs) print jobs for $($plan.Exams) complete packets were planned. No print jobs were submitted." 'Simulation complete'
-            return
-        }
         # Pass a data-only temporary JSON file, not constructed PowerShell code.
         $planPath = [IO.Path]::GetTempFileName()
         $batch | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $planPath -Encoding UTF8 -ErrorAction Stop
@@ -623,7 +660,12 @@ $print.Add_Click({
         $result = $console.ExitCode
         $script:Form.WindowState = 'Normal'
         $script:Form.Activate()
-        if ($result -eq 0) {
+        if ($script:TestMode) {
+            # The console is the result display; do not show a second success dialog.
+            if ($result -ne 0) {
+                Show-Notice "The simulation console returned exit code $result. No print jobs were submitted." 'Simulation interrupted' 'Warning'
+            }
+        } elseif ($result -eq 0) {
             Show-Notice "Batch submission finished. Wait for PaperCut notifications to stop and verify that all $($plan.Jobs) jobs are held before release. Stay near the printer and check completeness, order and stapling. Submission does not guarantee physical printing." 'Submission complete'
         } else {
             Show-Notice "The printing console returned exit code $result. Some jobs may already be held or printed. Check the queue and physical output before retrying." 'Submission interrupted' 'Warning'
