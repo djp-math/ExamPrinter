@@ -72,6 +72,36 @@ printing. No Python or additional libraries are required.
    simulation. The real-print submission and release guidance below
    applies to the real printing version on main.
 
+   BATCH SIZE: 1-80 jobs: no size warning; 81-300: large batch
+   warning; 301-1,000: very large batch warning. Over 1,000 jobs
+   can be previewed but cannot be submitted or simulated. The limit
+   is checked again by the worker using the actual sequence length
+   and repetition count. These are application precautions, not
+   established printer or PaperCut capacity limits.
+
+   LOGGING AND DEBUGGING: The Verbose debugging checkbox is off by
+   default. Enable it to display process IDs and exit codes in real
+   printing, or extra simulated-job details in test mode. Nonzero
+   exit codes and other errors are always reported. The preference
+   is saved with settings; older settings default to unchecked.
+   The Open Logs button opens the Logs subfolder next to the script
+   in Windows File Explorer (creating it if needed).
+
+   Every confirmed batch that starts a worker creates a timestamped
+   text file in Logs, with a Simulation_ or Real_ filename prefix.
+   Logs record the selected printer, batch settings, job attempts,
+   filenames, available real process IDs and exit codes, failures,
+   completed counts and elapsed time, regardless of the checkbox.
+   Entries are written incrementally. If the application cannot
+   create the log, the batch does not begin. A log-write failure
+   stops further submission; an already launched job may complete.
+   A missing final outcome indicates a potentially interrupted batch.
+   Simulation logs never contain invented process IDs or exit codes
+   and report zero actual print jobs submitted. Real success counts
+   are based on SumatraPDF exit code 0, not verified PaperCut
+   acceptance or physical output. Logs are not created by Preview
+   alone or by declining confirmation.
+
 5. DURING SUBMISSION
    Leave Exam Print Manager and all associated PowerShell windows open
    until the console confirms submission has finished. Minimizing them
@@ -106,8 +136,10 @@ printing. No Python or additional libraries are required.
    unexpectedly after partially printing an FR exam and producing
    supplementary sheets out of order. The cause is unknown. Consider
    smaller batches (80 jobs or fewer) as a precaution; this is not an
-   established PaperCut limit. A small initial test is recommended
-   whenever the printer or configuration changes.
+   established PaperCut limit. The current development build also
+   recommends no more than 300 jobs and blocks batches above 1,000.
+   A small initial test is recommended whenever the printer or
+   configuration changes.
 
 FIRST TEST: Use non-confidential placeholder PDFs, one FR version, one
 MC version, no optional sheets, one generated combination and one
@@ -123,7 +155,9 @@ PRIVACY: Saved settings and temporary batch JSON contain paths and
 configuration, not PDF contents. The temporary plan is removed after
 the console exits normally or the GUI handles a launch error. Abrupt
 termination may leave the plan in the Windows temporary directory.
-Do not publish actual exam files or settings with personal file paths.
+Logs can contain printer names, filenames and error details (which may
+include local paths). Keep them private. The repository ignores GUI/Logs.
+Do not publish actual exam files, logs or settings with personal paths.
 
 WORDING EDITS: See ExamPrintManager_UI_Text.txt for the editable text
 inventory. It is a reference, not a runtime configuration file. Edit
