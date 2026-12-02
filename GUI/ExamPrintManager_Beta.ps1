@@ -22,6 +22,32 @@ function Assert-BatchSize([long]$JobCount) {
     if ($JobCount -gt $script:MaxBatchJobs) { throw (Get-BatchSizeWarning $JobCount) }
 }
 
+# Validate identity from Windows version resources, without executing the file.
+# SumatraPDF 3.6.1 sets both ProductName and FileDescription to SumatraPDF.
+# Metadata is an accidental-selection safeguard, not a signature check.
+function Get-SumatraValidationError([string]$Path) {
+    if (-not $Path) { return 'SumatraPDF executable is not selected or was not found.' }
+    try {
+        if (-not (Test-Path -LiteralPath $Path -PathType Leaf -ErrorAction Stop)) { return 'SumatraPDF executable is not selected or was not found.' }
+        if ([IO.Path]::GetExtension($Path) -ne '.exe') { return 'Select a valid SumatraPDF executable first.' }
+        $item = Get-Item -LiteralPath $Path -ErrorAction Stop
+        if ($item -isnot [IO.FileInfo]) { return 'Select a valid SumatraPDF executable first.' }
+        $version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($item.FullName)
+        $product = ([string]$version.ProductName).Trim()
+        $description = ([string]$version.FileDescription).Trim()
+        if ($product -ne 'SumatraPDF' -or $description -ne 'SumatraPDF') {
+            return 'The selected executable is not identified as SumatraPDF by its file metadata. Select the SumatraPDF executable.'
+        }
+    } catch {
+        return 'Unable to read the SumatraPDF executable metadata. Select an accessible, valid SumatraPDF executable.'
+    }
+    return $null
+}
+function Assert-SumatraExecutable([string]$Path) {
+    $validationError = Get-SumatraValidationError $Path
+    if ($validationError) { throw $validationError }
+}
+
 function Ensure-LogsDirectory {
     [void][IO.Directory]::CreateDirectory($script:LogsDirectory)
 }
@@ -61,9 +87,7 @@ function Invoke-PrintBatch($Plan) {
     $Files = @($Plan.Files)
     $Repetitions = [int]$Plan.Repetitions
     $Delay = [double]$Plan.Delay
-    if (-not $Sumatra -or -not (Test-Path -LiteralPath $Sumatra -PathType Leaf)) {
-        throw "SumatraPDF not found: $Sumatra"
-    }
+    Assert-SumatraExecutable $Sumatra
     if (-not $Printer -or $Printer.Contains('"')) { throw 'Invalid printer name.' }
     if ($Repetitions -lt 1 -or $Repetitions -gt 1000 -or $Delay -lt 0 -or $Delay -gt 60 -or $Files.Count -eq 0) {
         throw 'Invalid print plan.'
@@ -124,6 +148,7 @@ function Invoke-PrintBatch($Plan) {
 
 # Simulation deliberately has no printer or SumatraPDF calls.
 function Invoke-SimulatedPrintBatch($Plan) {
+    Assert-SumatraExecutable ([string]$Plan.Sumatra)
     $Files = @($Plan.Files)
     $Repetitions = [int]$Plan.Repetitions
     $Delay = [double]$Plan.Delay
@@ -458,9 +483,8 @@ function Get-PrintPlan {
     if ($missing -or $duplicates) { $warnings.Add("Combination check: $missing missing; $duplicates duplicate entries. Intentional duplicates are allowed.") }
     else { $warnings.Add("All $($seen.Count) possible combinations are represented exactly once per cycle.") }
     $sumatra = $script:SumatraInput.Text.Trim()
-    $sumatraStatus = Get-FileStatus $sumatra '.exe'
-    if ($sumatraStatus -in @('Not selected','Not found')) { $blockingErrors.Add('SumatraPDF executable is not selected or was not found.') }
-    elseif ($sumatraStatus -ne 'Found') { $blockingErrors.Add('Select a valid SumatraPDF executable first.') }
+    $sumatraError = Get-SumatraValidationError $sumatra
+    if ($sumatraError) { $blockingErrors.Add($sumatraError) }
     $printer = $script:PrinterInput.Text.Trim()
     if (-not $printer) { $blockingErrors.Add('No printer specified.') }
     elseif ($printer.Contains('"')) { $blockingErrors.Add('Select or enter a valid printer name.') }

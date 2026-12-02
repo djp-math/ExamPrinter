@@ -33,6 +33,17 @@ printing. No Python or additional libraries are required.
    architecture from its official site and extract the executable:
    https://www.sumatrapdfreader.org/download-free-pdf-viewer
 
+   Executable validation checks that the selected file exists, has an
+   .exe extension, and has Windows Product Name and File Description
+   metadata both identifying SumatraPDF. The filename itself may be
+   changed. This check reads file metadata without launching the file,
+   and is enforced during preview, final validation and worker startup
+   in both modes. Missing or mismatched metadata blocks submission.
+   Metadata can be forged and does not verify authenticity or integrity;
+   always obtain SumatraPDF from a trusted source. Some installer builds
+   may share the same metadata, so select the extracted portable or
+   installed application, not its installer.
+
    In the first tab, browse for the executable and select the correct
    installed Windows printer (Clemson EmployeePrinting if applicable).
    In Windows printer preferences, choose the desired stapling position.
