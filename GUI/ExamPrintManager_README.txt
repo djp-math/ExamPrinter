@@ -65,8 +65,9 @@ printing. No Python or additional libraries are required.
    as usual. Choosing Yes minimizes the GUI and opens a PowerShell
    console with a TEST MODE banner, timestamps, job counters, filenames
    and elapsed simulation time. The configured delay is honored; with
-   zero delay the simulation finishes quickly. No process IDs or exit
-   codes are fabricated. SumatraPDF is not launched and no jobs are
+   zero delay the simulation finishes quickly. Simulated process start
+   and exit messages use SIMULATED placeholders, never invented numeric
+   process IDs or exit codes. SumatraPDF is not launched and no jobs are
    submitted. Press Enter in the console to return to the GUI. There
    is no additional success pop-up. Keep both windows open during the
    simulation. The real-print submission and release guidance below
@@ -81,7 +82,8 @@ printing. No Python or additional libraries are required.
 
    LOGGING AND DEBUGGING: The Verbose debugging checkbox is off by
    default. Enable it to display process IDs and exit codes in real
-   printing, or extra simulated-job details in test mode. Nonzero
+   printing, or simulated process start and exit messages in test mode.
+   Nonzero
    exit codes and other errors are always reported. The preference
    is saved with settings; older settings default to unchecked.
    The Open Logs button opens the Logs subfolder next to the script
@@ -96,8 +98,11 @@ printing. No Python or additional libraries are required.
    create the log, the batch does not begin. A log-write failure
    stops further submission; an already launched job may complete.
    A missing final outcome indicates a potentially interrupted batch.
-   Simulation logs never contain invented process IDs or exit codes
-   and report zero actual print jobs submitted. Real success counts
+   Simulation logs mirror the three per-job entries in real-print logs
+   (attempt, process start and process exit), with explicit SIMULATED
+   placeholders. This permits conservative log-size comparisons without
+   inventing numeric process IDs or exit codes. Simulation logs report
+   zero actual print jobs submitted. Real success counts
    are based on SumatraPDF exit code 0, not verified PaperCut
    acceptance or physical output. Logs are not created by Preview
    alone or by declining confirmation.

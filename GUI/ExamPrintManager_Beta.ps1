@@ -150,10 +150,14 @@ function Invoke-SimulatedPrintBatch($Plan) {
             Write-Host "$(Get-Date -Format 'HH:mm:ss') [$JobNumber/$TotalJobs] Submitting (SIMULATED): $File" -ForegroundColor Cyan
             Write-BatchLog "[$JobNumber/$TotalJobs] Simulating submission: $File"
             $script:AttemptedJobs++
+            # Match the real log structure without inventing process results.
+            $started = "SumatraPDF simulated start (PID: SIMULATED)"
+            Write-BatchLog $started
+            if ([bool]$Plan.VerboseDebugging) { Write-Host $started }
             $script:CompletedJobs++
-            $detail = "Simulated job $JobNumber completed (no process launched)."
-            Write-BatchLog $detail
-            if ([bool]$Plan.VerboseDebugging) { Write-Host $detail }
+            $exited = "SumatraPDF simulated exit (Code: SIMULATED)"
+            Write-BatchLog $exited
+            if ([bool]$Plan.VerboseDebugging) { Write-Host $exited }
             if ($Delay -gt 0) { Start-Sleep -Milliseconds ([int][Math]::Round($Delay * 1000)) }
         }
     }
