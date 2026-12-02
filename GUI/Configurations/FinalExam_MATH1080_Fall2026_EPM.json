@@ -5,7 +5,8 @@
     "Sumatra":  "C:\\Users\\djpittm\\Downloads\\SumatraPDF-3.6.1-64\\SumatraPDF-3.6.1-64.exe",
     "Printer":  "\\\\papercut.clemson.edu\\EmployeePrinting",
     "Repetitions":  5,
-    "Delay":  0.25,
+    "Delay":  0,
+    "VerboseDebugging":  false,
     "Documents":  {
                       "Bubble":  {
                                      "Path":  "C:\\Users\\djpittm\\OneDrive - Clemson University\\Desktop\\MATH 1080\\Final Exam\\BubbleSheetGradescope_1page.pdf",
