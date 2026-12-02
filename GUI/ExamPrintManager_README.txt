@@ -1,9 +1,12 @@
 EXAM PRINT MANAGER - BETA / DEVELOPMENT
+AI Usage: This file was created by ChatGPT.
 Windows PowerShell 5.1 / Windows Forms / SumatraPDF
 
-IMPORTANT: This version submits real print jobs after confirmation.
-It is not a test-only prototype. No Python or additional libraries
-are required.
+IMPORTANT: This development build is in TEST MODE. The print button
+shows the confirmation and simulation result only. No print jobs are
+submitted, and no printing console is launched. The actual printing
+code is retained but disabled. Use the tested main branch for actual
+printing. No Python or additional libraries are required.
 
 1. GET STARTED
    Download the application files and keep the BAT launcher and PS1
@@ -57,12 +60,12 @@ are required.
    not send jobs. Save/Load settings preserves configuration; settings
    contain paths and options, not PDF contents.
 
-   Click Submit print jobs and review the confirmation dialog; No is
-   the default. Required files are checked before any submission.
-   If you choose Yes, a separate PowerShell console opens and the GUI
-   minimizes. The console shows timestamps, job numbers, filenames,
-   process IDs, exit codes and elapsed time. Jobs are submitted
-   sequentially, waiting for each SumatraPDF process to exit.
+   Click Simulate print submission and review the confirmation dialog;
+   No is the default. Required files and printer input are validated
+   as usual. Choosing Yes displays a simulation summary and returns
+   to the GUI. SumatraPDF is not launched and no jobs are submitted.
+   The following submission and release guidance applies to the real
+   printing version on main, not to this development simulation.
 
 5. DURING SUBMISSION
    Leave Exam Print Manager and all associated PowerShell windows open
@@ -103,7 +106,8 @@ are required.
 
 FIRST TEST: Use non-confidential placeholder PDFs, one FR version, one
 MC version, no optional sheets, one generated combination and one
-repetition. This limits the initial test to two print jobs.
+repetition. The preview should show two planned print jobs. In this
+build, confirming the simulation sends zero actual jobs.
 
 LAYOUT: The window is resizable and tab pages scroll on smaller
 displays. The current beta has been tested by an instructor at Clemson;

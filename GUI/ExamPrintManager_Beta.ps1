@@ -1,14 +1,18 @@
 # Exam Print Manager - Windows PowerShell 5.1
-# Real printing version. Set the Windows printer's stapling preferences first.
+# AI Usage: This file was created by ChatGPT.
+# Development build: print submission is disabled for UI testing.
 # Run with Launch_ExamPrintManager.bat or Windows PowerShell.
 param([string]$PrintPlanPath)
 
 $ErrorActionPreference = 'Stop'
 $script:AppPath = $PSCommandPath
+# Keep this enabled on the development branch until real-print testing is approved.
+$script:TestMode = $true
 
 # The same script runs in a separate PowerShell console when given a plan.
 # The plan is JSON data, not executable code.
 function Invoke-PrintBatch($Plan) {
+    if ($script:TestMode) { throw 'TEST MODE: Actual print submission is disabled.' }
     $Sumatra = [string]$Plan.Sumatra
     $Printer = [string]$Plan.Printer
     $Files = @($Plan.Files)
@@ -375,7 +379,7 @@ function Load-Configuration {
 
 # -------------------- Window and controls --------------------
 $script:Form = New-Object System.Windows.Forms.Form
-$script:Form.Text = 'Exam Print Manager'
+$script:Form.Text = if ($script:TestMode) { 'Exam Print Manager - TEST MODE' } else { 'Exam Print Manager' }
 $script:Form.ClientSize = New-Object System.Drawing.Size(940, 690)
 $script:Form.StartPosition = 'CenterScreen'
 $script:Form.FormBorderStyle = 'Sizable'
@@ -387,7 +391,8 @@ $script:Form.AutoScaleMode = 'Dpi'
 
 $heading = New-Label $script:Form 'Exam Print Manager' 15 10 500 30
 $heading.Font = New-Object System.Drawing.Font('Segoe UI', 16, [System.Drawing.FontStyle]::Bold)
-$mode = New-Label $script:Form 'Preview, confirm, and submit separate print jobs.' 15 45 570 24
+$modeText = if ($script:TestMode) { 'TEST MODE: No print jobs will be submitted.' } else { 'Preview, confirm, and submit separate print jobs.' }
+$mode = New-Label $script:Form $modeText 15 45 570 24
 $load = New-Button $script:Form 'Load settings...' 660 15 125
 $save = New-Button $script:Form 'Save settings...' 795 15 125
 
@@ -490,7 +495,8 @@ $script:DelayInput = New-Object System.Windows.Forms.NumericUpDown
 $script:DelayInput.SetBounds(315, 12, 85, 25); $script:DelayInput.Minimum = 0; $script:DelayInput.Maximum = 60; $script:DelayInput.DecimalPlaces = 2; $script:DelayInput.Increment = [decimal]0.25
 $script:PreviewTab.Controls.Add($script:DelayInput)
 $preview = New-Button $script:PreviewTab 'Preview print sequence' 440 8 210 32
-$print = New-Button $script:PreviewTab 'Submit print jobs...' 665 8 220 32
+$printText = if ($script:TestMode) { 'Simulate print submission...' } else { 'Submit print jobs...' }
+$print = New-Button $script:PreviewTab $printText 665 8 220 32
 $print.ForeColor = [System.Drawing.Color]::DarkRed
 $script:SummaryLabel = New-Label $script:PreviewTab 'Click Preview print sequence to calculate this batch.' 12 49 875 65
 $script:SummaryLabel.Font = New-Object System.Drawing.Font('Segoe UI', 10, [System.Drawing.FontStyle]::Bold)
@@ -590,12 +596,21 @@ $print.Add_Click({
             Repetitions = $plan.Repetitions; Delay = $plan.Delay
             Exams = $plan.Exams; Jobs = $plan.Jobs
         }
-        $message = "Submit $($plan.Jobs) REAL print jobs for $($plan.Exams) complete packets?`r`n`r`nPrinter: $($plan.Printer)`r`nRepetitions: $($plan.Repetitions)`r`nDelay: $($plan.Delay) seconds`r`n`r`nCheck the preview, job count, printer and Windows stapling preferences before continuing."
+        $message = "Submit $($plan.Jobs) print jobs for $($plan.Exams) complete packets?`r`n`r`nPrinter: $($plan.Printer)`r`nRepetitions: $($plan.Repetitions)`r`nDelay: $($plan.Delay) seconds`r`n`r`nCheck the preview, job count, printer and Windows stapling preferences before continuing."
         if ($plan.Jobs -gt 80) { $message += "`r`n`r`nLarge batch notice: one 200-job release stopped unexpectedly. The cause is unknown. Consider smaller batches (80 jobs or fewer)." }
         if ($plan.Printer -notin $script:InstalledPrinters) { $message += "`r`n`r`nWarning: this printer was not found in the installed-printer list. Verify the queue name." }
         $message += "`r`n`r`nKeep Exam Print Manager and all associated PowerShell windows open during submission. Before release, wait for PaperCut notifications to stop and verify the held-job count. Stay near the printer during printing."
-        $answer = [System.Windows.Forms.MessageBox]::Show($script:Form, $message, 'Confirm real print submission', 'YesNo', 'Warning', 'Button2')
+        $confirmTitle = 'Confirm real print submission'
+        if ($script:TestMode) {
+            $message = "TEST MODE: This is a simulation only. No print jobs will be submitted.`r`n`r`n$message"
+            $confirmTitle = 'Confirm simulated submission'
+        }
+        $answer = [System.Windows.Forms.MessageBox]::Show($script:Form, $message, $confirmTitle, 'YesNo', 'Warning', 'Button2')
         if ($answer -ne 'Yes') { return }
+        if ($script:TestMode) {
+            Show-Notice "Simulation complete. $($plan.Jobs) print jobs for $($plan.Exams) complete packets were planned. No print jobs were submitted." 'Simulation complete'
+            return
+        }
         # Pass a data-only temporary JSON file, not constructed PowerShell code.
         $planPath = [IO.Path]::GetTempFileName()
         $batch | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $planPath -Encoding UTF8 -ErrorAction Stop
