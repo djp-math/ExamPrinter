@@ -1,0 +1,81 @@
+﻿{
+    "Schema":  1,
+    "FRCount":  2,
+    "MCCount":  4,
+    "Sumatra":  "C:\\Users\\djpittm\\Downloads\\SumatraPDF-3.6.1-64\\SumatraPDF-3.6.1-64.exe",
+    "Printer":  "\\\\papercut.clemson.edu\\EmployeePrinting",
+    "Repetitions":  5,
+    "Delay":  0.25,
+    "Documents":  {
+                      "Bubble":  {
+                                     "Path":  "C:\\Users\\djpittm\\OneDrive - Clemson University\\Desktop\\MATH 1080\\Final Exam\\BubbleSheetGradescope_1page.pdf",
+                                     "Enabled":  true
+                                 },
+                      "Formula":  {
+                                      "Path":  "C:\\Users\\djpittm\\OneDrive - Clemson University\\Desktop\\MATH 1080\\Final Exam\\Formulas_SeriesSheet_Final_F24.pdf",
+                                      "Enabled":  true
+                                  },
+                      "Scratch":  {
+                                      "Path":  "C:\\Users\\djpittm\\OneDrive - Clemson University\\Desktop\\MATH 1080\\Final Exam\\Exam_ScratchPaper.pdf",
+                                      "Enabled":  true
+                                  },
+                      "FR1":  {
+                                  "Path":  "C:\\Users\\djpittm\\OneDrive - Clemson University\\Desktop\\MATH 1080\\Final Exam\\202608_Final_FR_version1.pdf",
+                                  "Enabled":  true
+                              },
+                      "FR2":  {
+                                  "Path":  "C:\\Users\\djpittm\\OneDrive - Clemson University\\Desktop\\MATH 1080\\Final Exam\\202608_Final_FR_version2.pdf",
+                                  "Enabled":  true
+                              },
+                      "MCA":  {
+                                  "Path":  "C:\\Users\\djpittm\\OneDrive - Clemson University\\Desktop\\MATH 1080\\Final Exam\\202608_Final_MC_A.pdf",
+                                  "Enabled":  true
+                              },
+                      "MCB":  {
+                                  "Path":  "C:\\Users\\djpittm\\OneDrive - Clemson University\\Desktop\\MATH 1080\\Final Exam\\202608_Final_MC_B.pdf",
+                                  "Enabled":  true
+                              },
+                      "MCC":  {
+                                  "Path":  "C:\\Users\\djpittm\\OneDrive - Clemson University\\Desktop\\MATH 1080\\Final Exam\\202608_Final_MC_C.pdf",
+                                  "Enabled":  true
+                              },
+                      "MCD":  {
+                                  "Path":  "C:\\Users\\djpittm\\OneDrive - Clemson University\\Desktop\\MATH 1080\\Final Exam\\202608_Final_MC_D.pdf",
+                                  "Enabled":  true
+                              }
+                  },
+    "Pairs":  [
+                  {
+                      "FR":  1,
+                      "MC":  "A"
+                  },
+                  {
+                      "FR":  2,
+                      "MC":  "B"
+                  },
+                  {
+                      "FR":  1,
+                      "MC":  "C"
+                  },
+                  {
+                      "FR":  2,
+                      "MC":  "D"
+                  },
+                  {
+                      "FR":  1,
+                      "MC":  "B"
+                  },
+                  {
+                      "FR":  2,
+                      "MC":  "A"
+                  },
+                  {
+                      "FR":  1,
+                      "MC":  "D"
+                  },
+                  {
+                      "FR":  2,
+                      "MC":  "C"
+                  }
+              ]
+}
