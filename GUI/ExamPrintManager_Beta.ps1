@@ -29,11 +29,11 @@ function Invoke-PrintBatch($Plan) {
     $TotalJobs = $Files.Count * $Repetitions
     if ($TotalJobs -ne [int]$Plan.Jobs) { throw 'Print plan job count does not match its sequence.' }
     Write-Host ''
-    Write-Host "Complete exams: $($Plan.Exams)"
+    Write-Host "Complete packets: $($Plan.Exams)"
     Write-Host "Total print jobs: $TotalJobs"
     Write-Host "Printer: $Printer"
     Write-Host "Delay between jobs: $Delay seconds"
-    Write-Host 'Release jobs through PaperCut after submission. Verify the physical output.'
+    Write-Host 'Leave Exam Print Manager and all associated PowerShell windows open during submission. Minimizing is fine.'
     Write-Host ''
     $JobNumber = 0
     $clock = [System.Diagnostics.Stopwatch]::StartNew()
@@ -57,9 +57,9 @@ function Invoke-PrintBatch($Plan) {
     }
     $clock.Stop()
     Write-Host ''
-    Write-Host 'All print jobs submitted.' -ForegroundColor Green
+    Write-Host 'All print jobs submitted to the Windows print system.' -ForegroundColor Green
     Write-Host "Elapsed submission time: $($clock.Elapsed.ToString('hh\:mm\:ss'))"
-    Write-Host 'Submission is not confirmation of successful physical printing.'
+    Write-Host 'Before release, wait for PaperCut notifications to stop and verify the expected held-job count. Remain near the printer during printing; check completeness, order and stapling. Submission does not guarantee physical printing.'
 }
 
 if ($PSBoundParameters.ContainsKey('PrintPlanPath')) {
@@ -70,7 +70,7 @@ if ($PSBoundParameters.ContainsKey('PrintPlanPath')) {
     } catch {
         $result = 1
         Write-Host "PRINT BATCH STOPPED: $($_.Exception.Message)" -ForegroundColor Red
-        Write-Host 'Some jobs may already be queued. Check PaperCut before retrying.'
+        Write-Host 'Some jobs may already be held or printed. Check the queue and physical output before retrying to avoid duplicates.'
     }
     Write-Host ''
     [void](Read-Host 'Press Enter to return to Exam Print Manager')
@@ -294,7 +294,7 @@ function Get-PrintPlan {
     if (-not $sumatra -or -not (Test-Path -LiteralPath $sumatra -PathType Leaf)) { $warnings.Add('SumatraPDF executable is not selected or was not found.') }
     $printer = $script:PrinterInput.Text.Trim()
     if (-not $printer) { $warnings.Add('No printer specified.') }
-    elseif ($printer -notin $script:InstalledPrinters) { $warnings.Add('Printer name is not in the Windows installed-printer list. Verify before real use.') }
+    elseif ($printer -notin $script:InstalledPrinters) { $warnings.Add('Printer name is not in the Windows installed-printer list. Verify the queue name before submitting.') }
     $copies = New-Object 'System.Collections.Generic.List[object]'
     foreach ($key in $counts.Keys) {
         $path = [string]$script:Documents[$key].Path
@@ -303,7 +303,7 @@ function Get-PrintPlan {
         $copies.Add([pscustomobject]@{ Label = $labels[$key]; Count = $counts[$key]; Path = $path; Status = $status })
     }
     $jobCount = $pairs.Count * (2 + $enabledExtras.Count) * $reps
-    if ($jobCount -gt 80) { $warnings.Add('Large batch: consider smaller releases. A 200-job batch previously experienced a physical printing interruption of unknown cause.') }
+    if ($jobCount -gt 80) { $warnings.Add('Large batch: consider smaller batches (80 jobs or fewer). One 200-job release stopped unexpectedly; the cause is unknown.') }
     return [pscustomobject]@{
         Cycle = $cycle.ToArray(); Copies = $copies.ToArray(); Warnings = $warnings.ToArray()
         Jobs = $jobCount; Exams = $pairs.Count * $reps; Repetitions = $reps
@@ -319,7 +319,7 @@ function Show-Preview($Plan) {
     }
     foreach ($c in $Plan.Copies) { [void]$script:CopyGrid.Rows.Add(@($c.Label, [string]$c.Count, $c.Status, $c.Path)) }
     $estimate = [Math]::Round(($Plan.Jobs * (3.825 + $Plan.Delay)) / 60, 1)
-    $script:SummaryLabel.Text = "$($Plan.Exams) complete exams    |    $($Plan.Jobs) print jobs    |    $($Plan.Repetitions) repetitions`r`nOne cycle: $($Plan.JobsPerCycle) jobs. Delay: $($Plan.Delay) s. Repeat the displayed order for every cycle.`r`nRough submission estimate: $estimate min (based on earlier exam batches)."
+    $script:SummaryLabel.Text = "$($Plan.Exams) complete packets    |    $($Plan.Jobs) print jobs    |    $($Plan.Repetitions) repetitions`r`nOne cycle: $($Plan.JobsPerCycle) jobs. Delay: $($Plan.Delay) s. Repeat the displayed order for every cycle.`r`nRough submission estimate: $estimate min (based on earlier exam batches)."
     $script:WarningsBox.Text = $Plan.Warnings -join [Environment]::NewLine
     $script:Tabs.SelectedTab = $script:PreviewTab
 }
@@ -457,13 +457,13 @@ Add-TextColumn $script:DocGrid 'Path' 'PDF file path (editable)' 500 $false $tru
 $browseColumn = New-Object System.Windows.Forms.DataGridViewButtonColumn
 $browseColumn.Name = 'Browse'; $browseColumn.HeaderText = ''; $browseColumn.Text = 'Browse...'; $browseColumn.UseColumnTextForButtonValue = $true; $browseColumn.Width = 95; $browseColumn.SortMode = 'NotSortable'
 [void]$script:DocGrid.Columns.Add($browseColumn)
-[void](New-Label $docsTab 'Stapling, duplex defaults and other finishing preferences remain in the Windows printer driver.' 12 478 870 29)
+[void](New-Label $docsTab 'Set stapling in Windows printer preferences. Jobs request one copy, black-and-white, long-edge duplex.' 12 478 870 29)
 $next1 = New-Button $docsTab 'Next: Version Sequence >' 660 511 225 36
 
 # Tab 2: version sequence
-[void](New-Label $seqTab 'Each row is one complete exam. Arrange the combinations in the desired submission order.' 12 13 875)
+[void](New-Label $seqTab 'Each row is one complete packet. Arrange the combinations in the desired submission order.' 12 13 875)
 $script:SeqGrid = New-Grid $seqTab 12 43 660 420
-Add-TextColumn $script:SeqGrid 'Number' 'Exam' 70
+Add-TextColumn $script:SeqGrid 'Number' 'Packet' 70
 foreach ($name in @('FR','MC')) {
     $c = New-Object System.Windows.Forms.DataGridViewComboBoxColumn
     $c.Name = $name; $c.HeaderText = "$name version"; $c.AutoSizeMode = 'Fill'; $c.SortMode = 'NotSortable'
@@ -496,7 +496,7 @@ $script:SummaryLabel = New-Label $script:PreviewTab 'Click Preview print sequenc
 $script:SummaryLabel.Font = New-Object System.Drawing.Font('Segoe UI', 10, [System.Drawing.FontStyle]::Bold)
 [void](New-Label $script:PreviewTab 'Submission order - one complete cycle' 12 116 870)
 $script:PreviewGrid = New-Grid $script:PreviewTab 12 140 873 148
-Add-TextColumn $script:PreviewGrid 'Exam' 'Exam' 60
+Add-TextColumn $script:PreviewGrid 'Exam' 'Packet' 60
 Add-TextColumn $script:PreviewGrid 'FR' 'FR' 55
 Add-TextColumn $script:PreviewGrid 'MC' 'MC' 55
 Add-TextColumn $script:PreviewGrid 'Order' 'Job order (left to right)' 600 $true $true
@@ -590,10 +590,10 @@ $print.Add_Click({
             Repetitions = $plan.Repetitions; Delay = $plan.Delay
             Exams = $plan.Exams; Jobs = $plan.Jobs
         }
-        $message = "Submit $($plan.Jobs) REAL print jobs for $($plan.Exams) complete exams?`r`n`r`nPrinter: $($plan.Printer)`r`nRepetitions: $($plan.Repetitions)`r`nDelay: $($plan.Delay) seconds`r`n`r`nConfirm the preview and Windows printer stapling preferences before continuing."
-        if ($plan.Jobs -gt 80) { $message += "`r`n`r`nLarge batch warning: a previous 200-job release stopped partway through. Smaller batches are recommended until the cause is known." }
+        $message = "Submit $($plan.Jobs) REAL print jobs for $($plan.Exams) complete packets?`r`n`r`nPrinter: $($plan.Printer)`r`nRepetitions: $($plan.Repetitions)`r`nDelay: $($plan.Delay) seconds`r`n`r`nCheck the preview, job count, printer and Windows stapling preferences before continuing."
+        if ($plan.Jobs -gt 80) { $message += "`r`n`r`nLarge batch notice: one 200-job release stopped unexpectedly. The cause is unknown. Consider smaller batches (80 jobs or fewer)." }
         if ($plan.Printer -notin $script:InstalledPrinters) { $message += "`r`n`r`nWarning: this printer was not found in the installed-printer list. Verify the queue name." }
-        $message += "`r`n`r`nA separate PowerShell console will show submission messages."
+        $message += "`r`n`r`nKeep Exam Print Manager and all associated PowerShell windows open during submission. Before release, wait for PaperCut notifications to stop and verify the held-job count. Stay near the printer during printing."
         $answer = [System.Windows.Forms.MessageBox]::Show($script:Form, $message, 'Confirm real print submission', 'YesNo', 'Warning', 'Button2')
         if ($answer -ne 'Yes') { return }
         # Pass a data-only temporary JSON file, not constructed PowerShell code.
@@ -609,9 +609,9 @@ $print.Add_Click({
         $script:Form.WindowState = 'Normal'
         $script:Form.Activate()
         if ($result -eq 0) {
-            Show-Notice "Batch submission finished. Verify all $($plan.Jobs) jobs in PaperCut and check physical printing order." 'Submission complete'
+            Show-Notice "Batch submission finished. Wait for PaperCut notifications to stop and verify that all $($plan.Jobs) jobs are held before release. Stay near the printer and check completeness, order and stapling. Submission does not guarantee physical printing." 'Submission complete'
         } else {
-            Show-Notice "The printing console returned exit code $result. Some jobs may already be queued. Check PaperCut before retrying." 'Submission interrupted' 'Warning'
+            Show-Notice "The printing console returned exit code $result. Some jobs may already be held or printed. Check the queue and physical output before retrying." 'Submission interrupted' 'Warning'
         }
     } catch { Show-Notice $_.Exception.Message 'Cannot submit batch' 'Error' }
     finally {

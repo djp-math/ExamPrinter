@@ -22,24 +22,24 @@ $ExamFolder = "FILLIN" (replace the FILL IN with the path to the folder containi
 
 5. Change the $Repetitions variable to be the total number of exams you would like printed divided by 8.
 
-CAUTION: I advise starting with repetitions 1 to make sure that everything prints correctly. See the comment below. Also, be careful about doing a large number of repetitions in case the very large number of jobs causes a problem with PaperCut. I have had no problems with using around 200 jobs.
+CAUTION: I advise starting with repetitions 1 to make sure that everything prints correctly. See the comment below. Also, be careful about doing a large number of repetitions in case the very large number of jobs causes a problem with PaperCut. One 200-job release experienced an unexplained physical printing interruption. Prefer smaller batches (80 jobs or fewer) as a precaution.
 
-*Go to your printer settings for the EmployeePrinting in Windows and change the settings to print 1 copy in black-and-white, 2-sided the correct way, and to staple in the top left corner. Do not forgot to do this or else the exams may not print correctly!*
+*Go to your printer settings for the EmployeePrinting in Windows and change the settings to print 1 copy in black-and-white, 2-sided the correct way, and to staple in the top left corner. Do not forget to do this or else the exams may not print correctly!*
 
-6. Open Windows Powershell, and type ``cd (same path used for $ExamFolder above)'' and press Enter.
+6. Open Windows Powershell, and type `cd "C:\path\to\your\exam folder"` (replace the example with your exam folder) and press Enter.
 
 7. Type ``.\final_exam_print.ps1'' and press Enter
 
 8. The console should include a confirmation message displaying the total number of exams and total number of print jobs being submitted. Press "y" and then enter.
 
-9. Leave the computer on and wait until every single job is submitted. Do not close powershell (you can minimize it) or connect to a printer. Once all jobs are submitted, I suggest waiting a few minutes before going to the printer. (If you can see Papercut pop-ups, wait until all the pop-ups are done.)
+9. Leave the computer on and all associated PowerShell windows open (minimizing is fine) until submission finishes. Wait until PaperCut notifications stop appearing and verify the expected number of held jobs before release.
 
 
-Keep in mind that the jobs in PaperCut will be deleted in a hour.
+Held jobs expire according to the print queue's current retention policy. Verify the applicable policy if you will not release them promptly.
 
-10. Access a printer with a stapler and release all jobs. *Stay be the printer while printing to make sure that it is printing correctly.*
+10. Access a printer with a stapler and release the verified batch together. **Stay near the printer** and check completeness, order and stapling. If printing stops unexpectedly, check the queue and physical output before resubmitting to avoid duplicates.
 
 # GUI Version
 
-A version with a UI can be found at ExamPrintManager_Beta.ps1. You still need to have access to SumatraPDF.
+The [GUI version](GUI/ExamPrintManager_Beta.ps1) uses Windows PowerShell and SumatraPDF. See the [GUI instructions](GUI/ExamPrintManager_README.txt) for installation, preview, submission and release. The [UI wording reference](GUI/ExamPrintManager_UI_Text.txt) is available for proposed text edits.
 

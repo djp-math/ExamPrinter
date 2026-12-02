@@ -1,67 +1,122 @@
-EXAM PRINT MANAGER - VERSION 2 (REAL PRINTING)
+EXAM PRINT MANAGER - BETA / DEVELOPMENT
 Windows PowerShell 5.1 / Windows Forms / SumatraPDF
 
 IMPORTANT: This version submits real print jobs after confirmation.
-It is not the earlier test-only prototype.
+It is not a test-only prototype. No Python or additional libraries
+are required.
 
-1. Open Windows PowerShell in the folder and run:
+1. GET STARTED
+   Download the application files and keep the BAT launcher and PS1
+   script together in a local folder. If downloading a ZIP, review
+   the source. If permitted by your institution, right-click the ZIP,
+   select Properties > General > Unblock (if present), apply, then
+   extract it. For already extracted trusted files, their individual
+   Properties windows may offer the same option.
+
+   Double-click Launch_ExamPrintManager.bat, or open Windows PowerShell
+   and run the following (replace the example folder with your own):
+
+       cd "C:\ExamPrintManager"
        .\ExamPrintManager_Beta.ps1
-   Windows and university execution policies still apply. The launcher
-   does not change or bypass them. The same script is used for the GUI
-   and the printing console, so no second script needs to be created.
 
-2. Download and extract portable SumatraPDF if needed:
+   Windows and university execution policies still apply. If an
+   enforced signing or execution policy prevents launch, contact IT.
+   Do not disable or bypass security policies. The same script runs
+   the GUI and the printing console; the standalone script is not
+   needed.
+
+2. DOCUMENTS AND PRINTER
+   Download the portable version of SumatraPDF for your Windows
+   architecture from its official site and extract the executable:
    https://www.sumatrapdfreader.org/download-free-pdf-viewer
-   On Documents and Printer, browse for the executable and select the
-   correct installed Windows printer. Set stapling in Windows printer
-   preferences before printing. The application requests one copy,
-   monochrome and long-edge duplex per job; finishing is driver-controlled.
 
-3. Choose the FR and MC version counts and click Apply version counts.
-   Browse for the PDFs. Uncheck any supplementary documents not needed.
+   In the first tab, browse for the executable and select the correct
+   installed Windows printer (Clemson EmployeePrinting if applicable).
+   In Windows printer preferences, choose the desired stapling position.
+   Each job requests one copy, black-and-white and long-edge duplex.
+   Other finishing options are controlled by the printer driver.
+   Use a printer with the appropriate finishing hardware.
 
-4. Version Sequence: choose FR/MC pairs using the drop-down cells. Add,
-   remove or reorder rows, or generate every combination. The default
-   sequence is the original eight-combination sequence. Intentional
-   duplicates are allowed. Check combinations to review the coverage.
+   Choose the FR and MC version counts, then click Apply version counts.
+   Browse for each required PDF. Uncheck supplementary sheets you do
+   not need. The PDFs can be stored anywhere accessible on your PC.
 
-5. Preview and Print: enter repetitions and a delay. The default is one
-   repetition and zero delay (40 jobs / 8 exams with all default parts).
-   Click Preview print sequence. Inspect the order, counts and warnings.
-   Preview never sends jobs. Save/Load settings preserves configuration.
+3. VERSION SEQUENCE
+   Each row represents one complete packet. Choose FR/MC versions
+   from the drop-down menus. Add, remove or reorder rows, or use
+   Auto-generate combinations to include every pairing once. Use
+   Check combinations to review coverage. Intentional duplicates are
+   allowed. The default sequence contains eight distinct combinations.
 
-6. To print, click Submit print jobs. Review the confirmation dialog;
-   No is the default. Required files are validated before submission.
-   If you choose Yes, a separate Windows PowerShell console opens and
-   the GUI minimizes. The console prints timestamps, job counts, file
-   names, process IDs, exit codes and elapsed submission time. It waits
-   for each SumatraPDF process before submitting the next file, using the
-   same method as the previously tested command-line script.
+4. PREVIEW AND PRINT
+   Set the number of repetitions (cycles of the complete sequence)
+   and delay in seconds. The default is one repetition and zero delay
+   (40 jobs / 8 packets with the default configuration). Click Preview
+   print sequence and inspect the order, counts, file statuses and
+   warnings. Refresh the preview after making changes. Preview does
+   not send jobs. Save/Load settings preserves configuration; settings
+   contain paths and options, not PDF contents.
 
-7. When the console finishes, read the result and press Enter. The GUI
-   will reopen. It intentionally waits for the console and has no live
-   progress or cancellation controls. Do not launch another batch while
-   one is active. If a job fails, check PaperCut before retrying: previously
-   submitted jobs may still be held. Closing the console is not a way to
-   retract jobs already submitted.
+   Click Submit print jobs and review the confirmation dialog; No is
+   the default. Required files are checked before any submission.
+   If you choose Yes, a separate PowerShell console opens and the GUI
+   minimizes. The console shows timestamps, job numbers, filenames,
+   process IDs, exit codes and elapsed time. Jobs are submitted
+   sequentially, waiting for each SumatraPDF process to exit.
 
-8. Verify the held-job count in PaperCut, release the jobs and check the
-   physical output. Successful submission does not guarantee correct
-   physical printing, stapling or order. A 200-job release previously
-   experienced an unexplained partial-printing interruption; prefer
-   smaller batches (80 jobs or fewer) until the cause is understood.
+5. DURING SUBMISSION
+   Leave Exam Print Manager and all associated PowerShell windows open
+   until the console confirms submission has finished. Minimizing them
+   is fine. Do not start another batch while one is active. The GUI
+   intentionally waits for the printing console. Closing a window
+   prematurely can leave an incomplete batch; it does not retract
+   jobs that have already been submitted. Read the result and press
+   Enter to return to the GUI.
 
-FIRST TEST: Use non-confidential placeholder PDFs, 1 FR version, 1 MC
-version, disable optional sheets if desired, generate one combination,
-and use one repetition. This limits the first real test to two print jobs.
+6. BEFORE RELEASING JOBS
+   After the console reports completion, wait for PaperCut notifications
+   to stop appearing. Notifications may continue after the script ends;
+   their absence alone is not proof that every job was accepted.
+   Verify that the number of held jobs in PaperCut matches the expected
+   count. If it does not, investigate before release. Check the current
+   job-retention policy for your print queue rather than assuming jobs
+   will remain held indefinitely.
 
-LAYOUT: The window is resizable and tab pages scroll on smaller displays.
-The navigation buttons were moved upward to reduce bottom clipping.
-Windows Forms rendering and actual printing have not been tested in the
-current Linux development environment. The print loop is adapted from the
-previously tested standalone script, but this GUI integration is new.
+7. DURING PHYSICAL PRINTING
+   Release the verified batch together at a suitable printer. Stay
+   near the printer so you can respond promptly to unexpected behavior.
+   Check that packets are complete, in the intended order and stapled
+   correctly. Successful submission is not confirmation of successful
+   physical printing.
 
-Settings and temporary batch JSON contain paths and configuration only,
-not the PDF contents. The temporary plan is deleted after the console exits
-normally (or the GUI handles a launch error); an abrupt termination may
-leave the file in the Windows temporary directory.
+   If printing stops or the output is incorrect, check the queue and
+   physical output before retrying to avoid duplicates. Note the printer,
+   approximate time and affected document if IT assistance is needed.
+
+   LARGE BATCHES: Zero-delay submission worked in multiple Clemson
+   tests, including a 120-job GUI test. One 200-job release stopped
+   unexpectedly after partially printing an FR exam and producing
+   supplementary sheets out of order. The cause is unknown. Consider
+   smaller batches (80 jobs or fewer) as a precaution; this is not an
+   established PaperCut limit. A small initial test is recommended
+   whenever the printer or configuration changes.
+
+FIRST TEST: Use non-confidential placeholder PDFs, one FR version, one
+MC version, no optional sheets, one generated combination and one
+repetition. This limits the initial test to two print jobs.
+
+LAYOUT: The window is resizable and tab pages scroll on smaller
+displays. The current beta has been tested by an instructor at Clemson;
+the development changes require Windows testing before merging.
+No printing or Windows Forms testing is performed by this update.
+
+PRIVACY: Saved settings and temporary batch JSON contain paths and
+configuration, not PDF contents. The temporary plan is removed after
+the console exits normally or the GUI handles a launch error. Abrupt
+termination may leave the plan in the Windows temporary directory.
+Do not publish actual exam files or settings with personal file paths.
+
+WORDING EDITS: See ExamPrintManager_UI_Text.txt for the editable text
+inventory. It is a reference, not a runtime configuration file. Edit
+the wording there and send it to the maintainer for corresponding
+source changes. Keep IDs and dynamic placeholders intact.
