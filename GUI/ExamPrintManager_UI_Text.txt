@@ -585,7 +585,7 @@ $($labels[$key]): $status
 [preview.large_batch]
 Location: GUI/ExamPrintManager_Beta.ps1, line 351
 Text:
-Large batch: consider smaller batches (80 jobs or fewer). One 200-job release stopped unexpectedly; the cause is unknown.
+Large batch warning: Larger batches may be more prone to printing errors. Consider smaller batches (80 jobs or fewer).
 
 [preview.error_title]
 Location: GUI/ExamPrintManager_Beta.ps1, line 618
@@ -615,7 +615,7 @@ ExamPrintSettings.json
 [settings.saved]
 Location: GUI/ExamPrintManager_Beta.ps1, line 388
 Text:
-Configuration saved. It contains file paths and settings, not PDF contents.
+Configuration saved.
 
 [settings.load_filter]
 Location: GUI/ExamPrintManager_Beta.ps1, line 393
@@ -683,7 +683,7 @@ Location: GUI/ExamPrintManager_Beta.ps1, line 641
 Text:
 
 
-Large batch notice: one 200-job release stopped unexpectedly. The cause is unknown. Consider smaller batches (80 jobs or fewer).
+Large batch warning: Larger batches may be more prone to printing errors. Consider smaller batches (80 jobs or fewer).
 
 [submit.unknown_printer]
 Location: GUI/ExamPrintManager_Beta.ps1, line 642

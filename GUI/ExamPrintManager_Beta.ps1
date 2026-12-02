@@ -348,7 +348,7 @@ function Get-PrintPlan {
         $copies.Add([pscustomobject]@{ Label = $labels[$key]; Count = $counts[$key]; Path = $path; Status = $status })
     }
     $jobCount = $pairs.Count * (2 + $enabledExtras.Count) * $reps
-    if ($jobCount -gt 80) { $warnings.Add('Large batch: consider smaller batches (80 jobs or fewer). One 200-job release stopped unexpectedly; the cause is unknown.') }
+    if ($jobCount -gt 80) { $warnings.Add('Large batch warning: Larger batches may be more prone to printing errors. Consider smaller batches (80 jobs or fewer).') }
     return [pscustomobject]@{
         Cycle = $cycle.ToArray(); Copies = $copies.ToArray(); Warnings = $warnings.ToArray()
         Jobs = $jobCount; Exams = $pairs.Count * $reps; Repetitions = $reps
@@ -385,7 +385,7 @@ function Save-Configuration {
     try {
         if ($dialog.ShowDialog($script:Form) -eq 'OK') {
             $data | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $dialog.FileName -Encoding UTF8 -ErrorAction Stop
-            Show-Notice 'Configuration saved. It contains file paths and settings, not PDF contents.'
+            Show-Notice 'Configuration saved.'
         }
     } finally { $dialog.Dispose() }
 }
@@ -638,7 +638,7 @@ $print.Add_Click({
             Exams = $plan.Exams; Jobs = $plan.Jobs
         }
         $message = "Submit $($plan.Jobs) print jobs for $($plan.Exams) complete packets?`r`n`r`nPrinter: $($plan.Printer)`r`nRepetitions: $($plan.Repetitions)`r`nDelay: $($plan.Delay) seconds`r`n`r`nCheck the preview, job count, printer and Windows stapling preferences before continuing."
-        if ($plan.Jobs -gt 80) { $message += "`r`n`r`nLarge batch notice: one 200-job release stopped unexpectedly. The cause is unknown. Consider smaller batches (80 jobs or fewer)." }
+        if ($plan.Jobs -gt 80) { $message += "`r`n`r`nLarge batch warning: Larger batches may be more prone to printing errors. Consider smaller batches (80 jobs or fewer)." }
         if ($plan.Printer -notin $script:InstalledPrinters) { $message += "`r`n`r`nWarning: this printer was not found in the installed-printer list. Verify the queue name." }
         $message += "`r`n`r`nKeep Exam Print Manager and all associated PowerShell windows open during submission. Before release, wait for PaperCut notifications to stop and verify the held-job count. Stay near the printer during printing."
         $confirmTitle = 'Confirm real print submission'
